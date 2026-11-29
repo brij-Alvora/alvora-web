@@ -38,6 +38,7 @@ export async function getProfileByUsername(
 
 export async function upsertProfileAction(
   input: ProfileFormValues,
+  options?: { includeMentorProfile?: boolean },
 ): Promise<ProfileActionResult> {
   const supabase = await createClient();
   const {
@@ -74,6 +75,9 @@ export async function upsertProfileAction(
     return { error: "That username is already taken" };
   }
 
+  const includeMentorProfile =
+    existing?.is_founding_mentor === true || options?.includeMentorProfile === true;
+
   const payload = stripPrivilegedProfileFields({
     username: normalized.username,
     full_name: normalized.full_name,
@@ -83,10 +87,14 @@ export async function upsertProfileAction(
     website: normalized.website,
     github_url: normalized.github_url,
     linkedin_url: normalized.linkedin_url,
-    expertise: normalized.expertise,
-    mentor_statement: normalized.mentor_statement,
-    why_i_mentor: normalized.why_i_mentor,
     updated_at: new Date().toISOString(),
+    ...(includeMentorProfile
+      ? {
+          expertise: normalized.expertise,
+          mentor_statement: normalized.mentor_statement,
+          why_i_mentor: normalized.why_i_mentor,
+        }
+      : {}),
   });
 
   let saved: Record<string, unknown> | null = null;

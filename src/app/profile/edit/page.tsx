@@ -5,6 +5,7 @@ import { AvatarUploader } from "@/components/profile/avatar-uploader";
 import { ProfileForm } from "@/components/profile/profile-form";
 import { continueAfterProfile } from "@/lib/onboarding/flywheel";
 import { readFlywheelIntent } from "@/lib/onboarding/progress";
+import { mentorSectionVisibility } from "@/lib/profile/mentor-section";
 import { hasProfileValue } from "@/lib/profile/presentation";
 import { getCurrentProfile } from "@/lib/profile/queries";
 import { createClient } from "@/lib/supabase/server";
@@ -39,6 +40,10 @@ export default async function EditProfilePage() {
   const continueHref = continueAfterProfile(
     profile?.is_founding_mentor ? "reviewer" : intent,
   );
+  const mentorSection = mentorSectionVisibility({
+    isFoundingMentor: profile?.is_founding_mentor === true,
+    intent: profile?.is_founding_mentor ? "reviewer" : intent,
+  });
   const displayName = hasProfileValue(profile?.full_name)
     ? profile.full_name
     : hasProfileValue(profile?.username)
@@ -52,7 +57,7 @@ export default async function EditProfilePage() {
           {profile ? "Edit profile" : "Create profile"}
         </h1>
         <p className="text-muted-foreground">
-          This information appears on your public Alvora page.
+          Complete your public identity so you can publish work.
         </p>
         {profile?.is_founding_mentor ? (
           <MentorAuthority
@@ -70,7 +75,8 @@ export default async function EditProfilePage() {
         <CardHeader>
           <CardTitle>Photo</CardTitle>
           <CardDescription>
-            Upload a square image. It appears on your dashboard and public profile.
+            Upload a square image. It appears on your dashboard and public
+            profile.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -78,25 +84,16 @@ export default async function EditProfilePage() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Builder identity</CardTitle>
-          <CardDescription>
-            Name, headline, expertise, mentor statement, bio, location, and professional links.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ProfileForm
-            profile={profile}
-            continueHref={continueHref}
-            continueLabel={
-              continueHref === "/validations"
-                ? "Open validation queue"
-                : "Publish a project"
-            }
-          />
-        </CardContent>
-      </Card>
+      <ProfileForm
+        profile={profile}
+        mentorSection={mentorSection}
+        continueHref={continueHref}
+        continueLabel={
+          continueHref === "/validations"
+            ? "Open validation queue"
+            : "Publish a project"
+        }
+      />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { formatDiscoverDate } from "@/lib/discover/format";
 import type { Profile } from "@/lib/supabase/types";
 
+/** Identity only. Mentor Statement, Why I Mentor, and expertise never count. */
 const COMPLETION_FIELDS = [
   "username",
   "full_name",
