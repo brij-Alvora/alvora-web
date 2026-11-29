@@ -56,7 +56,7 @@ export function ValidationRequestForm({
         return;
       }
       if (result.request) {
-        router.push(`/validations/${result.request.id}`);
+        router.push(`/validations/${result.request.id}?requested=1`);
         router.refresh();
       }
     });
@@ -65,9 +65,9 @@ export function ValidationRequestForm({
   if (projects.length === 0) {
     return (
       <p className="text-sm text-muted-foreground">
-        Create or publish a project before requesting validation.{" "}
+        Publish this project before requesting validation.{" "}
         <Link href="/projects/new" className="font-medium underline underline-offset-4">
-          Create a project
+          Publish Project
         </Link>
       </p>
     );
@@ -91,7 +91,6 @@ export function ValidationRequestForm({
           {projects.map((project) => (
             <option key={project.id} value={project.id}>
               {project.title}
-              {project.status !== "published" ? " (draft)" : ""}
             </option>
           ))}
         </select>

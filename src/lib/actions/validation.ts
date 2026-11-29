@@ -18,6 +18,10 @@ import { hasIndependentVisibleReview } from "@/lib/security/independent-review";
 import { canManuallySetValidationStatus } from "@/lib/security/validation-status";
 import { createClient } from "@/lib/supabase/server";
 import type { ValidationRequest, ValidationStatus } from "@/lib/supabase/types";
+import {
+  isPublishedForValidation,
+  PUBLISH_BEFORE_VALIDATION,
+} from "@/lib/validation/beta-launch";
 import { mapValidationRequest } from "@/lib/validation/map-request";
 import { validationRequestSchema } from "@/lib/validations/validation-request";
 
@@ -56,7 +60,10 @@ export async function createValidationRequestAction(
 
   const project = await getAccessibleProject(parsed.data.project_id);
   if (!project) {
-    return { error: "Select a published or owned project" };
+    return { error: "Select a published project" };
+  }
+  if (!isPublishedForValidation(project.status)) {
+    return { error: PUBLISH_BEFORE_VALIDATION };
   }
 
   const payload = {

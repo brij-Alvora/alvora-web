@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { ValidationRequestForm } from "@/components/validation/validation-request-form";
@@ -7,6 +8,12 @@ import {
 } from "@/lib/project/queries";
 import { createClient } from "@/lib/supabase/server";
 import type { Project } from "@/lib/supabase/types";
+import {
+  PUBLISH_BEFORE_VALIDATION,
+  isPublishedForValidation,
+  publishedProjectsForValidation,
+} from "@/lib/validation/beta-launch";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -22,6 +29,22 @@ export const metadata = {
 type PageProps = {
   searchParams: Promise<{ project_id?: string }>;
 };
+
+function PublishBeforeValidation({
+  projectId,
+}: {
+  projectId?: string;
+}) {
+  const href = projectId ? `/projects/${projectId}/edit` : "/projects/new";
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-muted-foreground">{PUBLISH_BEFORE_VALIDATION}</p>
+      <Button asChild>
+        <Link href={href}>Publish Project</Link>
+      </Button>
+    </div>
+  );
+}
 
 export default async function NewValidationRequestPage({
   searchParams,
@@ -41,6 +64,17 @@ export default async function NewValidationRequestPage({
     if (extra) projects.unshift(extra);
   }
 
+  const published = publishedProjectsForValidation(projects);
+  const requested = projectId
+    ? projects.find((project) => project.id === projectId)
+    : undefined;
+  const requestedDraft =
+    requested && !isPublishedForValidation(requested.status) ? requested : null;
+  const defaultProjectId =
+    requested && isPublishedForValidation(requested.status)
+      ? requested.id
+      : published[0]?.id;
+
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
       <div>
@@ -48,7 +82,8 @@ export default async function NewValidationRequestPage({
           Request validation
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Associate a project, choose a review type, and describe what you need.
+          Associate a published project, choose a review type, and describe what
+          you need.
         </p>
       </div>
       <Card>
@@ -59,10 +94,18 @@ export default async function NewValidationRequestPage({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ValidationRequestForm
-            projects={projects}
-            defaultProjectId={projectId}
-          />
+          {requestedDraft ? (
+            <PublishBeforeValidation projectId={requestedDraft.id} />
+          ) : published.length === 0 ? (
+            <PublishBeforeValidation
+              projectId={mine.find((project) => !isPublishedForValidation(project.status))?.id}
+            />
+          ) : (
+            <ValidationRequestForm
+              projects={published}
+              defaultProjectId={defaultProjectId}
+            />
+          )}
         </CardContent>
       </Card>
     </div>

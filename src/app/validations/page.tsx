@@ -2,7 +2,10 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { ValidationRequestList } from "@/components/validation/validation-request-list";
+import { readFlywheelIntent } from "@/lib/onboarding/progress";
+import { getCurrentProfile } from "@/lib/profile/queries";
 import { createClient } from "@/lib/supabase/server";
+import { REVIEWER_EMPTY_QUEUE_COPY } from "@/lib/validation/beta-launch";
 import {
   getMyValidationRequests,
   getReviewableValidationRequests,
@@ -23,11 +26,17 @@ export default async function ValidationCenterPage() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const [mine, incoming, reviewable] = await Promise.all([
+  const [mine, incoming, reviewable, profile] = await Promise.all([
     getMyValidationRequests(),
     getValidationRequestsOnMyProjects(),
     getReviewableValidationRequests(),
+    getCurrentProfile(),
   ]);
+  const intent = await readFlywheelIntent(
+    profile?.is_founding_mentor ? "reviewer" : undefined,
+  );
+  const reviewerFirst =
+    profile?.is_founding_mentor === true || intent === "reviewer";
 
   const incomingOnly = incoming.filter(
     (request) => request.requested_by !== user.id,
@@ -45,9 +54,22 @@ export default async function ValidationCenterPage() {
             submit a written first review.
           </p>
         </div>
-        <Button asChild>
-          <Link href="/validations/new">New request</Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          {reviewerFirst ? (
+            <>
+              <Button asChild>
+                <Link href="#open-for-review">Open for Review</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href="/validations/new">New request</Link>
+              </Button>
+            </>
+          ) : (
+            <Button asChild>
+              <Link href="/validations/new">New request</Link>
+            </Button>
+          )}
+        </div>
       </div>
 
       <section className="space-y-3">
@@ -68,7 +90,7 @@ export default async function ValidationCenterPage() {
         />
       </section>
 
-      <section className="space-y-3">
+      <section id="open-for-review" className="scroll-mt-24 space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">
           Open for review
         </h2>
@@ -77,7 +99,17 @@ export default async function ValidationCenterPage() {
         </p>
         <ValidationRequestList
           requests={reviewable}
-          emptyLabel="No open validation requests to review right now. When a builder requests validation, it appears here."
+          emptyLabel={
+            reviewerFirst ? (
+              <>
+                {REVIEWER_EMPTY_QUEUE_COPY.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </>
+            ) : (
+              "No open validation requests to review right now. When a builder requests validation, it appears here."
+            )
+          }
         />
       </section>
     </div>

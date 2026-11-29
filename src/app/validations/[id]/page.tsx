@@ -12,6 +12,10 @@ import {
   getReviewsForValidationRequest,
 } from "@/lib/review/queries";
 import { createClient } from "@/lib/supabase/server";
+import {
+  REVIEW_REQUESTED_COPY,
+  REVIEW_REQUESTED_TITLE,
+} from "@/lib/validation/beta-launch";
 import { getValidationRequestById } from "@/lib/validation/queries";
 import {
   VALIDATION_STATUS_LABELS,
@@ -26,10 +30,12 @@ export const metadata = {
 
 type PageProps = {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ requested?: string }>;
 };
 
 export default async function ValidationRequestDetailPage({
   params,
+  searchParams,
 }: PageProps) {
   const supabase = await createClient();
   const {
@@ -38,6 +44,7 @@ export default async function ValidationRequestDetailPage({
   if (!user) redirect("/login");
 
   const { id } = await params;
+  const { requested } = await searchParams;
   const request = await getValidationRequestById(id);
   if (!request) notFound();
 
@@ -48,9 +55,23 @@ export default async function ValidationRequestDetailPage({
     request.requested_by === user.id ||
     request.project?.owner_id === user.id;
   const canSubmitReview = request.requested_by !== user.id && !mine;
+  const showMatchingNote =
+    requested === "1" && request.requested_by === user.id;
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
+      {showMatchingNote ? (
+        <Card>
+          <CardContent className="space-y-2 p-5 sm:p-6">
+            <p className="font-medium text-foreground">{REVIEW_REQUESTED_TITLE}</p>
+            {REVIEW_REQUESTED_COPY.map((line) => (
+              <p key={line} className="text-sm leading-6 text-muted-foreground">
+                {line}
+              </p>
+            ))}
+          </CardContent>
+        </Card>
+      ) : null}
       <div className="space-y-2">
         <p className="text-sm font-medium text-primary">
           {VALIDATION_TYPE_LABELS[request.validation_type]}

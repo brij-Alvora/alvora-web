@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 
 import type { ValidationRequestWithProject } from "@/lib/validation/queries";
@@ -9,7 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 type ValidationRequestListProps = {
   requests: ValidationRequestWithProject[];
-  emptyLabel: string;
+  emptyLabel: ReactNode;
 };
 
 export function ValidationRequestList({
@@ -18,9 +19,9 @@ export function ValidationRequestList({
 }: ValidationRequestListProps) {
   if (requests.length === 0) {
     return (
-      <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">
+      <div className="space-y-2 rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">
         {emptyLabel}
-      </p>
+      </div>
     );
   }
 
