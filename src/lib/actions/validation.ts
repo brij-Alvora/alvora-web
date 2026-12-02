@@ -3,11 +3,8 @@
 import { revalidatePath } from "next/cache";
 
 import { toUserSafeError } from "@/lib/errors/user-safe";
-import {
-  getActiveValidatorIds,
-  getReviewerIdsForRequest,
-  notifyUsers,
-} from "@/lib/notifications/dispatch";
+import { getReviewerIdsForRequest, notifyUsers } from "@/lib/notifications/dispatch";
+import { notifyValidationRequested } from "@/lib/notifications/lifecycle";
 import { getAccessibleProject } from "@/lib/project/queries";
 import { assertCanContribute } from "@/lib/trust/account";
 import {
@@ -92,15 +89,9 @@ export async function createValidationRequestAction(
   }
 
   await awardValidationCreated(user.id, request.id, request.project_id);
-
-  const validators = await getActiveValidatorIds(user.id);
-  await notifyUsers(validators, {
-    type: "validation_opportunity",
-    title: "New validation opportunity",
-    message: `${request.request_title} is open for review.`,
-    href: `/validations/${request.id}`,
-    entityType: "validation_request",
-    entityId: request.id,
+  await notifyValidationRequested({
+    request,
+    ownerId: project.owner_id,
   });
 
   revalidateValidationSurfaces(request, project.slug);
@@ -180,17 +171,6 @@ export async function updateValidationStatusAction(
   const request = mapValidationRequest(saved);
   if (!request) {
     return { error: toUserSafeError(error, "Could not update status") };
-  }
-
-  if (request.status === "in_review" && current.status !== "in_review") {
-    await notifyUsers([request.requested_by, projectRow?.owner_id], {
-      type: "validation_request_accepted",
-      title: "Validation request accepted",
-      message: `A validator started reviewing “${request.request_title}”.`,
-      href: `/validations/${request.id}`,
-      entityType: "validation_request",
-      entityId: `${request.id}:accepted`,
-    });
   }
 
   if (request.status === "completed") {

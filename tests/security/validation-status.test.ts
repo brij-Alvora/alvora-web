@@ -22,6 +22,28 @@ describe("validation status lock", () => {
     ).toEqual(["completed"]);
   });
 
+  it("keeps assignment and reviewed as system transitions", () => {
+    expect(
+      canManuallySetValidationStatus({
+        from: "open",
+        to: "assigned",
+        hasIndependentReview: false,
+      }),
+    ).toBe(false);
+    expect(
+      canManuallySetValidationStatus({
+        from: "assigned",
+        to: "reviewed",
+        hasIndependentReview: true,
+      }),
+    ).toBe(false);
+    expect(allowedManualValidationStatuses("open", false)).toEqual([
+      "open",
+      "in_review",
+      "completed",
+    ]);
+  });
+
   it("allows completed → in_review only when qualifying reviews are gone", () => {
     expect(
       canManuallySetValidationStatus({

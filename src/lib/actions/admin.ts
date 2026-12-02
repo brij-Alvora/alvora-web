@@ -11,7 +11,9 @@ import {
   resolveAdminAlerts,
 } from "@/lib/admin/alerts";
 import { logModerationAction } from "@/lib/admin/log";
+import { assignValidationReviewer } from "@/lib/notifications/lifecycle";
 import { createNotification } from "@/lib/notifications/create";
+import { purgeNotificationsForEntity } from "@/lib/notifications/purge-for-entity";
 import { getReviewerIdsForRequest, notifyUsers } from "@/lib/notifications/dispatch";
 import { parseExpertiseInput } from "@/lib/mentors/expertise";
 import { mapProfile } from "@/lib/profile/map-profile";
@@ -316,6 +318,26 @@ export async function adminUpdateValidationStatusAction(
   return { success: "Status updated" };
 }
 
+export async function assignValidationReviewerAction(
+  requestId: string,
+  reviewerId: string,
+): Promise<AdminActionResult> {
+  const { user } = await requireAdmin();
+  const result = await assignValidationReviewer({ requestId, reviewerId });
+  if (result.error || !result.success) return result;
+  if (result.success === "Reviewer already assigned") return result;
+
+  await logModerationAction({
+    adminId: user.id,
+    entityType: "validation_request",
+    entityId: requestId,
+    action: "validation_assign",
+    reason: reviewerId,
+  });
+  revalidateAdmin();
+  return result;
+}
+
 export async function moderateReviewAction(
   reviewId: string,
   moderation: ModerationStatus | "deleted",
@@ -333,6 +355,7 @@ export async function moderateReviewAction(
   if (moderation === "deleted") {
     const { error } = await admin.from("reviews").delete().eq("id", reviewId);
     if (error) return { error: toUserSafeError(error, "Could not delete review") };
+    await purgeNotificationsForEntity(reviewId);
     await reverseReputationForReview(review);
     await syncProjectValidationScore(review.project_id);
     await logModerationAction({

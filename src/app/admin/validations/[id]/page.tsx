@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AdminFields } from "@/components/admin/admin-fields";
+import { AssignReviewerForm } from "@/components/admin/assign-reviewer-form";
 import { ValidationStatusForm } from "@/components/admin/validation-status-form";
 import {
   getAdminReviews,
@@ -9,6 +10,7 @@ import {
   getAdminValidationById,
 } from "@/lib/admin/queries";
 import { formatDiscoverDate } from "@/lib/discover/format";
+import { getAssignableReviewers } from "@/lib/notifications/audience";
 import { hasProfileValue } from "@/lib/profile/presentation";
 import {
   VALIDATION_STATUS_LABELS,
@@ -29,9 +31,10 @@ export default async function AdminValidationDetailPage({ params }: PageProps) {
   const request = await getAdminValidationById(id);
   if (!request) notFound();
 
-  const [reviews, users] = await Promise.all([
+  const [reviews, users, reviewers] = await Promise.all([
     getAdminReviews(),
     getAdminUsers(),
+    getAssignableReviewers(),
   ]);
   const relatedReviews = reviews.filter(
     (review) => review.validation_request_id === request.id,
@@ -83,6 +86,20 @@ export default async function AdminValidationDetailPage({ params }: PageProps) {
             <p className="whitespace-pre-wrap text-sm text-muted-foreground">
               {request.request_text}
             </p>
+          ) : null}
+          {request.status === "open" || request.status === "assigned" ? (
+            <AssignReviewerForm
+              requestId={request.id}
+              reviewers={reviewers}
+              currentReviewerId={request.assigned_reviewer_id}
+              currentLabel={
+                reviewers.find(
+                  (reviewer) =>
+                    reviewer.userId === request.assigned_reviewer_id,
+                )?.label ??
+                (request.assigned_reviewer_id ? "Assigned reviewer" : null)
+              }
+            />
           ) : null}
           <ValidationStatusForm requestId={request.id} current={request.status} />
           <div className="flex flex-wrap gap-3 text-sm">

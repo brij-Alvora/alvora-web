@@ -10,6 +10,7 @@ import {
 import { getAdminValidations } from "@/lib/admin/queries";
 import type { ValidationStatus } from "@/lib/supabase/types";
 import {
+  VALIDATION_STATUSES,
   VALIDATION_STATUS_LABELS,
   VALIDATION_TYPE_LABELS,
 } from "@/lib/validations/validation-request";
@@ -19,7 +20,7 @@ export const metadata = {
   title: "Admin validations · Alvora",
 };
 
-const GROUPS: ValidationStatus[] = ["open", "in_review", "completed"];
+const GROUPS: ValidationStatus[] = [...VALIDATION_STATUSES];
 
 type PageProps = {
   searchParams: Promise<SearchValues>;

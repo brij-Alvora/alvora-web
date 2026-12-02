@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 
 import { FeedbackSnapshotBlock } from "@/components/projects/feedback-snapshot";
 import { ProjectHealthBadge } from "@/components/projects/project-health";
 import { ReviewList } from "@/components/review/review-list";
 import { Card, CardContent } from "@/components/ui/card";
+import { missingTargetRedirect } from "@/lib/notifications/missing-target";
 import { getProjectByIdForOwner } from "@/lib/project/queries";
 import { getProjectInsights } from "@/lib/projects/workspace";
 import { getReviewsForProject } from "@/lib/review/queries";
@@ -28,7 +29,7 @@ export default async function ProjectFeedbackPage({ params }: PageProps) {
 
   const { id } = await params;
   const project = await getProjectByIdForOwner(id);
-  if (!project) notFound();
+  if (!project) redirect(missingTargetRedirect("project"));
 
   const [insights, reviews] = await Promise.all([
     getProjectInsights(project.id),

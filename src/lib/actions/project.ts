@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { toUserSafeError } from "@/lib/errors/user-safe";
+import { purgeNotificationsForEntity } from "@/lib/notifications/purge-for-entity";
 import { mapProject } from "@/lib/project/map-project";
 import { assertCanContribute } from "@/lib/trust/account";
 import { awardProjectPublished } from "@/lib/reputation/award";
@@ -261,6 +262,8 @@ export async function deleteProjectAction(
     .eq("owner_id", user.id);
 
   if (error) return { error: toUserSafeError(error, "Could not delete project") };
+
+  await purgeNotificationsForEntity(projectId);
 
   revalidatePath("/dashboard");
   revalidatePath("/projects");

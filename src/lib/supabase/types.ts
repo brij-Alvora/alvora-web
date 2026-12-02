@@ -33,6 +33,7 @@ export type Profile = {
   role: UserRole;
   account_status: AccountStatus;
   is_founding_mentor: boolean;
+  reviewer_intent?: boolean;
   expertise: string[];
   mentor_statement: string | null;
   why_i_mentor: string | null;
@@ -58,6 +59,7 @@ export type ProfileInsert = {
   role?: UserRole;
   account_status?: AccountStatus;
   is_founding_mentor?: boolean;
+  reviewer_intent?: boolean;
   expertise?: string[];
   mentor_statement?: string | null;
   why_i_mentor?: string | null;
@@ -160,7 +162,12 @@ export type ValidationType =
   | "idea_validation"
   | "ai_agent_validation";
 
-export type ValidationStatus = "open" | "in_review" | "completed";
+export type ValidationStatus =
+  | "open"
+  | "assigned"
+  | "in_review"
+  | "reviewed"
+  | "completed";
 
 export type ValidationRequest = {
   id: string;
@@ -171,6 +178,11 @@ export type ValidationRequest = {
   request_text: string | null;
   status: ValidationStatus;
   created_at: string;
+  assigned_reviewer_id: string | null;
+  assigned_at: string | null;
+  review_started_at: string | null;
+  reviewed_at: string | null;
+  last_reminded_at: string | null;
 };
 
 export type ValidationRequestInsert = {
@@ -182,6 +194,11 @@ export type ValidationRequestInsert = {
   request_text?: string | null;
   status?: ValidationStatus;
   created_at?: string;
+  assigned_reviewer_id?: string | null;
+  assigned_at?: string | null;
+  review_started_at?: string | null;
+  reviewed_at?: string | null;
+  last_reminded_at?: string | null;
 };
 
 export type ValidationRequestUpdate = Partial<
@@ -255,7 +272,15 @@ export type NotificationTypeName =
   | "validation_opportunity"
   | "validation_request_accepted"
   | "validation_request_declined"
-  | "review_acknowledged";
+  | "review_acknowledged"
+  | "validation_request_received"
+  | "reviewer_assigned"
+  | "review_started"
+  | "review_invited"
+  | "review_reminder"
+  | "review_published"
+  | "review_appreciated"
+  | "validation_needs_assignment";
 
 export type NotificationEntityType =
   | "user"
@@ -278,6 +303,7 @@ export type AppNotification = {
   is_read: boolean;
   read_at: string | null;
   created_at: string;
+  category?: "builder" | "reviewer" | "mentor" | "system" | null;
   channel?: "in_app" | "email" | "both";
   email_status?: "pending" | "sent" | "skipped" | null;
 };
@@ -296,6 +322,7 @@ export type AppNotificationInsert = {
   is_read?: boolean;
   read_at?: string | null;
   created_at?: string;
+  category?: "builder" | "reviewer" | "mentor" | "system" | null;
   channel?: "in_app" | "email" | "both";
   email_status?: "pending" | "sent" | "skipped" | null;
 };

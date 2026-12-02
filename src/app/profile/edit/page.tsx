@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 
+import { UnavailableItemBanner } from "@/components/notifications/unavailable-item-banner";
 import { MentorAuthority } from "@/components/mentors/mentor-authority";
 import { AvatarUploader } from "@/components/profile/avatar-uploader";
 import { ProfileForm } from "@/components/profile/profile-form";
@@ -23,7 +24,11 @@ export const metadata = {
   title: "Edit profile · Alvora",
 };
 
-export default async function EditProfilePage() {
+type PageProps = {
+  searchParams: Promise<{ unavailable?: string }>;
+};
+
+export default async function EditProfilePage({ searchParams }: PageProps) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -33,6 +38,7 @@ export default async function EditProfilePage() {
     redirect("/login");
   }
 
+  const { unavailable } = await searchParams;
   const profile = await getCurrentProfile();
   const intent = await readFlywheelIntent(
     profile?.is_founding_mentor ? "reviewer" : undefined,
@@ -59,6 +65,7 @@ export default async function EditProfilePage() {
         <p className="text-muted-foreground">
           Complete your public identity so you can publish work.
         </p>
+        <UnavailableItemBanner show={unavailable === "1"} />
         {profile?.is_founding_mentor ? (
           <MentorAuthority
             expertise={profile.expertise}

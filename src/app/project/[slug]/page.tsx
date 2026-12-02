@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 
 import { ProjectView } from "@/components/projects/project-view";
+import { missingTargetRedirect } from "@/lib/notifications/missing-target";
 import { getPublishedProjectBySlug } from "@/lib/project/queries";
 import { getProfileByAuthId } from "@/lib/profile/queries";
 import { getPublicProjectInsights } from "@/lib/projects/workspace";
@@ -28,7 +29,7 @@ export async function generateMetadata({
 export default async function PublicProjectPage({ params }: PageProps) {
   const { slug } = await params;
   const project = await getPublishedProjectBySlug(slug);
-  if (!project) notFound();
+  if (!project) redirect(missingTargetRedirect("project"));
 
   const supabase = await createClient();
   const {

@@ -1,14 +1,22 @@
 import {
   BadgeCheck,
+  Bell,
   CheckCircle2,
   CircleCheck,
+  Eye,
+  Globe,
   Handshake,
+  Heart,
+  Inbox,
+  Mail,
   MessageSquare,
   PenLine,
   Rocket,
+  Shield,
   ShieldAlert,
   Star,
   Trophy,
+  UserCheck,
   UserMinus,
   type LucideIcon,
 } from "lucide-react";
@@ -29,6 +37,14 @@ const ICONS: Record<NotificationType, LucideIcon> = {
   validation_request_accepted: Handshake,
   validation_request_declined: UserMinus,
   review_acknowledged: CircleCheck,
+  validation_request_received: Inbox,
+  reviewer_assigned: UserCheck,
+  review_started: Eye,
+  review_invited: Mail,
+  review_reminder: Bell,
+  review_published: Globe,
+  review_appreciated: Heart,
+  validation_needs_assignment: Shield,
 };
 
 export function NotificationIcon({ type }: { type: NotificationType }) {

@@ -12,6 +12,14 @@ export const NOTIFICATION_TYPES = [
   "validation_request_accepted",
   "validation_request_declined",
   "review_acknowledged",
+  "validation_request_received",
+  "reviewer_assigned",
+  "review_started",
+  "review_invited",
+  "review_reminder",
+  "review_published",
+  "review_appreciated",
+  "validation_needs_assignment",
 ] as const;
 
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
@@ -30,6 +38,14 @@ export const NOTIFICATION_TYPE_LABELS: Record<NotificationType, string> = {
   validation_request_accepted: "Validation request accepted",
   validation_request_declined: "Validation request declined",
   review_acknowledged: "Review acknowledged",
+  validation_request_received: "Validation request received",
+  reviewer_assigned: "Reviewer assigned",
+  review_started: "Review started",
+  review_invited: "Review invitation",
+  review_reminder: "Review reminder",
+  review_published: "Review published",
+  review_appreciated: "Review appreciated",
+  validation_needs_assignment: "Needs assignment",
 };
 
 export function isNotificationType(value: string): value is NotificationType {

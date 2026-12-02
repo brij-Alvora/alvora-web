@@ -98,7 +98,7 @@ export async function getOpenValidationRequests(
   const { data, error } = await supabase
     .from("validation_requests")
     .select("*")
-    .in("status", ["open", "in_review"])
+    .in("status", ["open", "assigned", "in_review", "reviewed"])
     .order("created_at", { ascending: false })
     .limit(limit);
 
@@ -133,7 +133,7 @@ export async function getReviewableValidationRequests(): Promise<
     .from("validation_requests")
     .select("*")
     .neq("requested_by", user.id)
-    .in("status", ["open", "in_review"])
+    .in("status", ["open", "assigned", "in_review", "reviewed"])
     .order("created_at", { ascending: false })
     .limit(50);
 

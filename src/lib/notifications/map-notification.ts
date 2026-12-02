@@ -1,3 +1,7 @@
+import {
+  categoryForNotificationType,
+  isNotificationCategory,
+} from "@/lib/notifications/categories";
 import { isNotificationType } from "@/lib/notifications/types";
 import type {
   AppNotification,
@@ -40,6 +44,7 @@ export function mapNotification(
   const isRead =
     row.is_read === true ||
     (row.is_read !== false && asNullableString(row.read_at) != null);
+  const storedCategory = asString(row.category);
   return {
     id: asString(row.id),
     user_id: userId,
@@ -54,5 +59,8 @@ export function mapNotification(
     is_read: isRead,
     read_at: asNullableString(row.read_at),
     created_at: asString(row.created_at),
+    category: isNotificationCategory(storedCategory)
+      ? storedCategory
+      : categoryForNotificationType(type),
   };
 }

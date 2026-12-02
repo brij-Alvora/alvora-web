@@ -71,7 +71,9 @@ export type AdminAnalytics = AdminCounts & {
   funnel: FunnelStep[];
   validationAnalytics: {
     open: number;
+    assigned: number;
     inReview: number;
+    reviewed: number;
     completed: number;
     averageCompletionHours: number | null;
     sampleSize: number;
@@ -405,7 +407,9 @@ export async function getAdminAnalytics(): Promise<AdminAnalytics> {
     ]),
     validationAnalytics: {
       open: validationsByStatus.open ?? 0,
+      assigned: validationsByStatus.assigned ?? 0,
       inReview: validationsByStatus.in_review ?? 0,
+      reviewed: validationsByStatus.reviewed ?? 0,
       completed: validationsByStatus.completed ?? 0,
       averageCompletionHours,
       sampleSize: completionMs.length,

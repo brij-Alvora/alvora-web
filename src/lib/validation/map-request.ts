@@ -18,6 +18,12 @@ function asType(value: unknown): ValidationType | null {
     : null;
 }
 
+function asNullableString(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
 function asStatus(value: unknown): ValidationStatus {
   if (VALIDATION_STATUSES.includes(value as ValidationStatus)) {
     return value as ValidationStatus;
@@ -43,5 +49,10 @@ export function mapValidationRequest(
     request_text: asString(row.request_text).trim() || null,
     status: asStatus(row.status),
     created_at: asString(row.created_at),
+    assigned_reviewer_id: asNullableString(row.assigned_reviewer_id),
+    assigned_at: asNullableString(row.assigned_at),
+    review_started_at: asNullableString(row.review_started_at),
+    reviewed_at: asNullableString(row.reviewed_at),
+    last_reminded_at: asNullableString(row.last_reminded_at),
   };
 }

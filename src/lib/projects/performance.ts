@@ -146,8 +146,8 @@ export function buildProjectPerformance(input: {
   const chronological = [...visible].sort((a, b) =>
     a.created_at.localeCompare(b.created_at),
   );
-  const pendingCount = input.requests.filter(
-    (request) => request.status === "open" || request.status === "in_review",
+  const pendingCount = input.requests.filter((request) =>
+    request.status !== "completed",
   ).length;
   const completedCount = input.requests.filter(
     (request) => request.status === "completed",

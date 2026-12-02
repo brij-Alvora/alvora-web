@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 
 import { ReportButton } from "@/components/reports/report-button";
 import { formatDiscoverDate } from "@/lib/discover/format";
@@ -12,6 +12,7 @@ import {
   getReviewsForValidationRequest,
 } from "@/lib/review/queries";
 import { createClient } from "@/lib/supabase/server";
+import { missingTargetRedirect } from "@/lib/notifications/missing-target";
 import {
   REVIEW_REQUESTED_COPY,
   REVIEW_REQUESTED_TITLE,
@@ -46,7 +47,7 @@ export default async function ValidationRequestDetailPage({
   const { id } = await params;
   const { requested } = await searchParams;
   const request = await getValidationRequestById(id);
-  if (!request) notFound();
+  if (!request) redirect(missingTargetRedirect("validation_request"));
 
   const reviews = await getReviewsForValidationRequest(request.id);
   const mine = await getMyReviewForRequest(request.id, user.id);

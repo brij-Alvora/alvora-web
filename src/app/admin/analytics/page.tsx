@@ -130,9 +130,19 @@ export default async function AdminAnalyticsPage() {
             href="/admin/validations?status=open"
           />
           <SummaryCard
+            label="Assigned"
+            value={analytics.validationAnalytics.assigned}
+            href="/admin/validations?status=assigned"
+          />
+          <SummaryCard
             label="In review"
             value={analytics.validationAnalytics.inReview}
             href="/admin/validations?status=in_review"
+          />
+          <SummaryCard
+            label="Reviewed"
+            value={analytics.validationAnalytics.reviewed}
+            href="/admin/validations?status=reviewed"
           />
           <SummaryCard
             label="Completed"

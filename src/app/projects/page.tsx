@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { UnavailableItemBanner } from "@/components/notifications/unavailable-item-banner";
 import { ContributionList } from "@/components/projects/contribution-list";
 import { ProjectCard } from "@/components/projects/project-card";
 import { WorkspaceFeed } from "@/components/projects/workspace-feed";
@@ -21,7 +22,7 @@ export const metadata = {
 };
 
 type PageProps = {
-  searchParams: Promise<{ focus?: string }>;
+  searchParams: Promise<{ focus?: string; unavailable?: string }>;
 };
 
 export default async function MyProjectsPage({ searchParams }: PageProps) {
@@ -31,7 +32,7 @@ export default async function MyProjectsPage({ searchParams }: PageProps) {
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const { focus: focusParam } = await searchParams;
+  const { focus: focusParam, unavailable } = await searchParams;
   const focus = parseWorkspaceFocus(focusParam);
   const dashboard = await getWorkspaceDashboard();
   const projects = filterWorkspaceProjects(dashboard.performances, focus);
@@ -51,6 +52,8 @@ export default async function MyProjectsPage({ searchParams }: PageProps) {
           <Link href="/projects/new">Create project</Link>
         </Button>
       </div>
+
+      <UnavailableItemBanner show={unavailable === "1"} />
 
       <WorkspaceKpis totals={dashboard.totals} focus={focus} />
 

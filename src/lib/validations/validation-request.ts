@@ -19,16 +19,30 @@ export const VALIDATION_TYPE_LABELS: Record<
   ai_agent_validation: "AI Agent Validation",
 };
 
-export const VALIDATION_STATUSES = ["open", "in_review", "completed"] as const;
+export const VALIDATION_STATUSES = [
+  "open",
+  "assigned",
+  "in_review",
+  "reviewed",
+  "completed",
+] as const;
 
 export const VALIDATION_STATUS_LABELS: Record<
   (typeof VALIDATION_STATUSES)[number],
   string
 > = {
   open: "Open",
+  assigned: "Assigned",
   in_review: "In Review",
+  reviewed: "Reviewed",
   completed: "Completed",
 };
+
+export function isValidationAwaitingCompletion(
+  status: (typeof VALIDATION_STATUSES)[number],
+) {
+  return status !== "completed";
+}
 
 export const validationRequestSchema = z.object({
   project_id: z.string().uuid("Select a project"),

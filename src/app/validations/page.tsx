@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { UnavailableItemBanner } from "@/components/notifications/unavailable-item-banner";
 import { ValidationRequestList } from "@/components/validation/validation-request-list";
+import { rememberReviewerIntent } from "@/lib/notifications/audience";
 import { readFlywheelIntent } from "@/lib/onboarding/progress";
 import { getCurrentProfile } from "@/lib/profile/queries";
 import { createClient } from "@/lib/supabase/server";
@@ -19,12 +21,18 @@ export const metadata = {
   title: "Validation Center · Alvora",
 };
 
-export default async function ValidationCenterPage() {
+type PageProps = {
+  searchParams: Promise<{ unavailable?: string }>;
+};
+
+export default async function ValidationCenterPage({ searchParams }: PageProps) {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
+
+  const { unavailable } = await searchParams;
 
   const [mine, incoming, reviewable, profile] = await Promise.all([
     getMyValidationRequests(),
@@ -37,6 +45,9 @@ export default async function ValidationCenterPage() {
   );
   const reviewerFirst =
     profile?.is_founding_mentor === true || intent === "reviewer";
+  if (reviewerFirst) {
+    await rememberReviewerIntent(user.id);
+  }
 
   const incomingOnly = incoming.filter(
     (request) => request.requested_by !== user.id,
@@ -71,6 +82,8 @@ export default async function ValidationCenterPage() {
           )}
         </div>
       </div>
+
+      <UnavailableItemBanner show={unavailable === "1"} />
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">My requests</h2>

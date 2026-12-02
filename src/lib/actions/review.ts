@@ -5,6 +5,8 @@ import { revalidatePath } from "next/cache";
 import { toUserSafeError } from "@/lib/errors/user-safe";
 import { createNotification } from "@/lib/notifications/create";
 import { notifyUsers } from "@/lib/notifications/dispatch";
+import { onReviewSubmitted } from "@/lib/notifications/lifecycle";
+import { noticesForReviewSubmitted } from "@/lib/notifications/lifecycle-plan";
 import { syncProjectValidationScore } from "@/lib/projects/update-score";
 import { awardReviewSubmitted } from "@/lib/reputation/award";
 import { canReviewProject } from "@/lib/security/review-rules";
@@ -133,15 +135,6 @@ export async function submitReviewAction(
     return { error: toUserSafeError(errorMessage, "Could not save review") };
   }
 
-  const wasOpen = request.status === "open";
-  if (wasOpen) {
-    await supabase
-      .from("validation_requests")
-      .update({ status: "in_review" })
-      .eq("id", request.id)
-      .eq("status", "open");
-  }
-
   const projectTitle =
     typeof projectRow?.title === "string" ? projectRow.title : "your project";
   const scoreChange = await syncProjectValidationScore(request.project_id);
@@ -153,28 +146,34 @@ export async function submitReviewAction(
     request.project_id,
   );
 
-  const recipients = new Set<string>();
-  if (request.requested_by !== user.id) recipients.add(request.requested_by);
-  if (ownerId && ownerId !== user.id) recipients.add(ownerId);
-  await notifyUsers([...recipients], {
-    type: "review_received",
-    title: "Review received",
-    message: `${projectTitle} received a ${review.rating}★ review.`,
-    href: `/projects/${request.project_id}/feedback`,
-    entityType: "review",
-    entityId: review.id,
-  });
-
-  if (wasOpen) {
-    await notifyUsers([...recipients], {
-      type: "validation_request_accepted",
-      title: "Validation request accepted",
-      message: `A validator started reviewing “${request.request_title}”.`,
-      href: `/validations/${request.id}`,
-      entityType: "validation_request",
-      entityId: `${request.id}:accepted`,
+  const ready = noticesForReviewSubmitted({
+    requestId: request.id,
+    projectId: request.project_id,
+    requestedBy: request.requested_by,
+    ownerId,
+    reviewerId: user.id,
+    reviewId: review.id,
+  }).find((item) => item.type === "review_received");
+  if (ready) {
+    await notifyUsers(ready.userIds, {
+      type: ready.type,
+      title: ready.title,
+      message: ready.message,
+      href: ready.href,
+      entityType: ready.entityType,
+      entityId: ready.entityId,
+      category: ready.category,
+      ctaLabel: ready.ctaLabel,
+      deliverEmail: true,
     });
   }
+
+  await onReviewSubmitted({
+    request,
+    ownerId,
+    reviewerId: user.id,
+    reviewId: review.id,
+  });
 
   if (
     scoreChange &&

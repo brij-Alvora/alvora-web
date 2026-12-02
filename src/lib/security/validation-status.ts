@@ -7,6 +7,7 @@ export function canManuallySetValidationStatus(input: {
   hasIndependentReview: boolean;
 }) {
   if (input.from === input.to) return true;
+  if (input.to === "assigned" || input.to === "reviewed") return false;
   if (input.from !== "completed") return true;
   if (input.to === "open") return false;
   if (input.to === "in_review") return !input.hasIndependentReview;

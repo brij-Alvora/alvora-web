@@ -4,6 +4,11 @@ import { redirect } from "next/navigation";
 import { NotificationActions } from "@/components/notifications/notification-actions";
 import { NotificationIcon } from "@/components/notifications/notification-icon";
 import { formatDiscoverDate } from "@/lib/discover/format";
+import {
+  NOTIFICATION_CATEGORIES,
+  NOTIFICATION_CATEGORY_LABELS,
+  isNotificationCategory,
+} from "@/lib/notifications/categories";
 import { notificationHref } from "@/lib/notifications/href";
 import {
   getMyNotifications,
@@ -22,8 +27,16 @@ export const metadata = {
 export const dynamic = "force-dynamic";
 
 type PageProps = {
-  searchParams: Promise<{ view?: string }>;
+  searchParams: Promise<{ view?: string; category?: string }>;
 };
+
+function centerHref(view: string, category: string | null) {
+  const params = new URLSearchParams();
+  if (view !== "all") params.set("view", view);
+  if (category) params.set("category", category);
+  const query = params.toString();
+  return query ? `/notifications?${query}` : "/notifications";
+}
 
 export default async function NotificationsPage({ searchParams }: PageProps) {
   const supabase = await createClient();
@@ -32,29 +45,36 @@ export default async function NotificationsPage({ searchParams }: PageProps) {
   } = await supabase.auth.getUser();
   if (!user) redirect("/login?next=/notifications");
 
-  const { view } = await searchParams;
+  const { view, category: categoryParam } = await searchParams;
+  const requestedCategory = categoryParam ?? "";
+  const category = isNotificationCategory(requestedCategory)
+    ? requestedCategory
+    : null;
   const items = await getMyNotifications(user.id);
   const unread = unreadCount(items);
+  const inCategory = category
+    ? items.filter((item) => item.category === category)
+    : items;
   const visible =
     view === "unread"
-      ? items.filter(isNotificationUnread)
+      ? inCategory.filter(isNotificationUnread)
       : view === "history"
-        ? items.filter((item) => !isNotificationUnread(item))
-        : items;
+        ? inCategory.filter((item) => !isNotificationUnread(item))
+        : inCategory;
 
   const tabs = [
-    { id: "all", label: "All", href: "/notifications", count: items.length },
+    { id: "all", label: "All", href: centerHref("all", category), count: inCategory.length },
     {
       id: "unread",
       label: "Unread",
-      href: "/notifications?view=unread",
-      count: unread,
+      href: centerHref("unread", category),
+      count: unreadCount(inCategory),
     },
     {
       id: "history",
       label: "History",
-      href: "/notifications?view=history",
-      count: items.length - unread,
+      href: centerHref("history", category),
+      count: inCategory.length - unreadCount(inCategory),
     },
   ] as const;
 
@@ -72,6 +92,39 @@ export default async function NotificationsPage({ searchParams }: PageProps) {
           </p>
         </div>
         {unread > 0 ? <NotificationActions /> : null}
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        <Link
+          href={centerHref(active, null)}
+          className={cn(
+            "rounded-full px-3 py-1 text-sm",
+            category === null
+              ? "bg-primary text-primary-foreground"
+              : "bg-secondary text-secondary-foreground",
+          )}
+        >
+          All
+        </Link>
+        {NOTIFICATION_CATEGORIES.map((id) => {
+          const count = unreadCount(
+            items.filter((item) => item.category === id),
+          );
+          return (
+            <Link
+              key={id}
+              href={centerHref(active, id)}
+              className={cn(
+                "rounded-full px-3 py-1 text-sm",
+                category === id
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-secondary text-secondary-foreground",
+              )}
+            >
+              {NOTIFICATION_CATEGORY_LABELS[id]} {count}
+            </Link>
+          );
+        })}
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -95,7 +148,9 @@ export default async function NotificationsPage({ searchParams }: PageProps) {
         <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">
           {active === "unread"
             ? "You’re all caught up."
-            : "No notifications yet. Reviews, validations, and reputation updates will appear here."}
+            : category
+              ? `No ${NOTIFICATION_CATEGORY_LABELS[category].toLowerCase()} notifications yet.`
+              : "No notifications yet. Reviews, validations, and reputation updates will appear here."}
         </p>
       ) : (
         <ul className="space-y-3">
@@ -112,11 +167,14 @@ export default async function NotificationsPage({ searchParams }: PageProps) {
                   <NotificationIcon type={item.type} />
                   <div className="min-w-0 flex-1 space-y-1">
                     <p className="text-[11px] text-muted-foreground">
+                      {item.category
+                        ? `${NOTIFICATION_CATEGORY_LABELS[item.category]} · `
+                        : ""}
                       {NOTIFICATION_TYPE_LABELS[item.type]}
                     </p>
                     <p className="font-medium">{item.title}</p>
                     {item.message ? (
-                      <p className="text-sm text-muted-foreground">
+                      <p className="whitespace-pre-line text-sm text-muted-foreground">
                         {item.message}
                       </p>
                     ) : null}

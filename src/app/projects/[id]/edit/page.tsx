@@ -1,6 +1,7 @@
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 
 import { ProjectForm } from "@/components/projects/project-form";
+import { missingTargetRedirect } from "@/lib/notifications/missing-target";
 import { getProjectByIdForOwner } from "@/lib/project/queries";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -28,7 +29,7 @@ export default async function EditProjectPage({ params }: PageProps) {
 
   const { id } = await params;
   const project = await getProjectByIdForOwner(id);
-  if (!project) notFound();
+  if (!project) redirect(missingTargetRedirect("project"));
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">

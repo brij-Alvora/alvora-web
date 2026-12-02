@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 
 import { ReviewForm } from "@/components/review/review-form";
 import { getMyReviewForRequest } from "@/lib/review/queries";
 import { createClient } from "@/lib/supabase/server";
+import { rememberReviewerIntent } from "@/lib/notifications/audience";
+import { recordReviewStarted } from "@/lib/notifications/lifecycle";
+import { missingTargetRedirect } from "@/lib/notifications/missing-target";
 import { getValidationRequestById } from "@/lib/validation/queries";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,7 +34,7 @@ export default async function SubmitReviewPage({ params }: PageProps) {
 
   const { id } = await params;
   const request = await getValidationRequestById(id);
-  if (!request) notFound();
+  if (!request) redirect(missingTargetRedirect("validation_request"));
 
   if (request.requested_by === user.id) {
     redirect(`/validations/${id}`);
@@ -41,6 +44,9 @@ export default async function SubmitReviewPage({ params }: PageProps) {
   if (existing) {
     redirect(`/validations/${id}`);
   }
+
+  await rememberReviewerIntent(user.id);
+  await recordReviewStarted(id, user.id);
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
