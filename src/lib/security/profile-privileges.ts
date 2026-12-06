@@ -3,6 +3,10 @@ export const PRIVILEGED_PROFILE_FIELDS = [
   "account_status",
   "reputation_score",
   "is_founding_mentor",
+  "mentor_status",
+  "mentor_eligible_at",
+  "mentor_granted_at",
+  "mentor_granted_by",
 ] as const;
 
 export type ProfilePrivilegeRow = {
@@ -10,6 +14,10 @@ export type ProfilePrivilegeRow = {
   account_status: "active" | "warned" | "suspended" | "banned";
   reputation_score?: number | null;
   is_founding_mentor?: boolean;
+  mentor_status?: "builder" | "mentor_eligible" | "mentor";
+  mentor_eligible_at?: string | null;
+  mentor_granted_at?: string | null;
+  mentor_granted_by?: string | null;
 };
 
 export function isServiceRoleActor(role: string | null | undefined) {
@@ -36,6 +44,10 @@ export function applyProfilePrivilegeLock(input: {
       account_status: "active",
       reputation_score: input.newRow.reputation_score ?? null,
       is_founding_mentor: false,
+      mentor_status: "builder",
+      mentor_eligible_at: null,
+      mentor_granted_at: null,
+      mentor_granted_by: null,
     };
   }
 
@@ -44,6 +56,10 @@ export function applyProfilePrivilegeLock(input: {
     account_status: input.oldRow?.account_status ?? "active",
     reputation_score: input.oldRow?.reputation_score ?? null,
     is_founding_mentor: input.oldRow?.is_founding_mentor ?? false,
+    mentor_status: input.oldRow?.mentor_status ?? "builder",
+    mentor_eligible_at: input.oldRow?.mentor_eligible_at ?? null,
+    mentor_granted_at: input.oldRow?.mentor_granted_at ?? null,
+    mentor_granted_by: input.oldRow?.mentor_granted_by ?? null,
   };
 }
 

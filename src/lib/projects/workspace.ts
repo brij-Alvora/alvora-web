@@ -8,6 +8,8 @@ import {
 } from "@/lib/projects/performance";
 import { getMyProjects, getProjectsByIds } from "@/lib/project/queries";
 import { calculateReputation } from "@/lib/reputation/calculator";
+import { asMentorStatus } from "@/lib/reputation/eligibility";
+import { memberStanding } from "@/lib/reputation/standing";
 import { mapReview } from "@/lib/review/map-review";
 import { createClient } from "@/lib/supabase/server";
 import type { Review, ValidationRequest } from "@/lib/supabase/types";
@@ -143,6 +145,12 @@ async function loadWorkspaceDashboard(
   let givenRows: unknown = [];
   let givenCount: number | null = null;
   const reputation = await calculateReputation(user.id);
+  const { data: standingRow } = await supabase
+    .from("profiles")
+    .select("is_founding_mentor, mentor_status")
+    .or(`user_id.eq.${user.id},id.eq.${user.id}`)
+    .limit(1)
+    .maybeSingle();
   try {
     const [requestsResult, reviewsResult, givenResult] = await Promise.all([
       ids.length
@@ -241,7 +249,10 @@ async function loadWorkspaceDashboard(
     contributions,
     totals: {
       reputationPoints: reputation.total_points,
-      reputationLevel: reputation.level,
+      reputationLevel: memberStanding({
+        isFoundingMentor: standingRow?.is_founding_mentor === true,
+        mentorStatus: asMentorStatus(standingRow?.mentor_status),
+      }),
       reputationFromProjects: reputationSources.fromProjects,
       reputationFromReviews: reputationSources.fromReviews,
       averageScore,

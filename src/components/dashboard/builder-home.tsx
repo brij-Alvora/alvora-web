@@ -12,11 +12,12 @@ import { MentorAuthority } from "@/components/mentors/mentor-authority";
 import { FoundingMentorCredential } from "@/components/mentors/founding-mentor-credential";
 import { FOUNDING_MENTOR_THANKS } from "@/lib/mentors/copy";
 import { FirstRun } from "@/components/onboarding/first-run";
+import type { BuilderStats } from "@/lib/dashboard/stats";
 import type { FlywheelProgress } from "@/lib/onboarding/flywheel";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ReputationCard } from "@/components/reputation/reputation-card";
 import { ValidationRequestList } from "@/components/validation/validation-request-list";
-import type { BuilderStats } from "@/lib/dashboard/stats";
+import { memberStanding } from "@/lib/reputation/standing";
 import type { Profile } from "@/lib/supabase/types";
 import type { Project } from "@/lib/supabase/types";
 import type { ValidationRequestWithProject } from "@/lib/validation/queries";
@@ -226,14 +227,15 @@ export function BuilderHome({
         <div>
           <h2 className="text-lg font-semibold tracking-tight">Reputation</h2>
           <p className="text-sm text-muted-foreground">
-            Score and level are calculated from reputation events.
+            Points record contribution. Mentor recognition is granted.
           </p>
         </div>
         <ReputationCard
           totalPoints={stats.reputation.total_points}
-          level={stats.reputation.level}
-          nextLevel={stats.reputation.next_level}
-          progress={stats.reputation.progress}
+          standing={memberStanding({
+            isFoundingMentor: profile?.is_founding_mentor === true,
+            mentorStatus: profile?.mentor_status,
+          })}
           recentEvent={stats.reputation.events[0] ?? null}
           showHistoryLink
         />

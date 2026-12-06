@@ -26,9 +26,9 @@ import {
 import { mapReputationEvent } from "@/lib/reputation/map-event";
 import {
   REPUTATION_EVENT_LABELS,
-  getReputationBand,
   isReputationEventType,
 } from "@/lib/reputation/rules";
+import { publicStanding } from "@/lib/reputation/standing";
 import { mapReview } from "@/lib/review/map-review";
 import {
   EMPTY_MENTOR_CONTRIBUTIONS,
@@ -180,7 +180,10 @@ async function getTopBuilders(limit = 10): Promise<DiscoverBuilder[]> {
     builders.push({
       profile,
       points,
-      level: getReputationBand(points).name,
+      level: publicStanding({
+        isFoundingMentor: profile.is_founding_mentor,
+        mentorStatus: profile.mentor_status,
+      }),
     });
   }
   return builders;
@@ -306,7 +309,10 @@ async function getFoundingMentors(limit = 20): Promise<DiscoverMentor[]> {
       return {
         profile,
         points,
-        level: getReputationBand(points).name,
+        level: publicStanding({
+          isFoundingMentor: profile.is_founding_mentor,
+          mentorStatus: profile.mentor_status,
+        }),
         reviewsGiven: mentorContributions.reviewsContributed,
         averageRating: null,
         contributions: mentorContributions,
@@ -707,7 +713,10 @@ async function getPublicMentors(limit = 36): Promise<DiscoverMentor[]> {
       return {
         profile,
         points,
-        level: getReputationBand(points).name,
+        level: publicStanding({
+          isFoundingMentor: profile.is_founding_mentor,
+          mentorStatus: profile.mentor_status,
+        }),
         reviewsGiven: mentorContributions.reviewsContributed,
         averageRating: average(ratingsByMentor.get(profile.id) ?? []),
         contributions: mentorContributions,

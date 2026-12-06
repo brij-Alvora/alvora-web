@@ -14,6 +14,8 @@ export type Json =
 export type UserRole = "user" | "admin";
 export type AccountStatus = "active" | "warned" | "suspended" | "banned";
 export type ModerationStatus = "visible" | "hidden" | "flagged";
+export type MentorStatus = "builder" | "mentor_eligible" | "mentor";
+export type ReviewSource = "mentor" | "builder";
 
 export type Profile = {
   id: string;
@@ -33,6 +35,10 @@ export type Profile = {
   role: UserRole;
   account_status: AccountStatus;
   is_founding_mentor: boolean;
+  mentor_status: MentorStatus;
+  mentor_eligible_at: string | null;
+  mentor_granted_at: string | null;
+  mentor_granted_by: string | null;
   reviewer_intent?: boolean;
   expertise: string[];
   mentor_statement: string | null;
@@ -59,6 +65,10 @@ export type ProfileInsert = {
   role?: UserRole;
   account_status?: AccountStatus;
   is_founding_mentor?: boolean;
+  mentor_status?: MentorStatus;
+  mentor_eligible_at?: string | null;
+  mentor_granted_at?: string | null;
+  mentor_granted_by?: string | null;
   reviewer_intent?: boolean;
   expertise?: string[];
   mentor_statement?: string | null;
@@ -216,6 +226,7 @@ export type Review = {
   improvement_areas: string | null;
   recommendations: string | null;
   moderation_status: ModerationStatus;
+  review_source: ReviewSource | null;
   created_at: string;
 };
 
@@ -230,6 +241,7 @@ export type ReviewInsert = {
   improvement_areas?: string | null;
   recommendations?: string | null;
   moderation_status?: ModerationStatus;
+  review_source?: ReviewSource;
   created_at?: string;
 };
 
@@ -280,7 +292,8 @@ export type NotificationTypeName =
   | "review_reminder"
   | "review_published"
   | "review_appreciated"
-  | "validation_needs_assignment";
+  | "validation_needs_assignment"
+  | "mentor_granted";
 
 export type NotificationEntityType =
   | "user"

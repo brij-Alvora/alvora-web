@@ -14,14 +14,14 @@ import { cn } from "@/lib/utils";
 
 type ReputationKpiProps = {
   points: number;
-  level: string;
+  standing: string;
   fromValidations: number;
   fromReviews: number;
 };
 
 export function ReputationKpi({
   points,
-  level,
+  standing,
   fromValidations,
   fromReviews,
 }: ReputationKpiProps) {
@@ -62,7 +62,7 @@ export function ReputationKpi({
               <p className="mt-2 text-2xl font-semibold tabular-nums tracking-tight">
                 {points}
               </p>
-              <p className="mt-1 text-xs text-muted-foreground">{level}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{standing}</p>
               {(fromValidations > 0 || fromReviews > 0) ? (
                 <p className="mt-2 text-xs leading-5 text-muted-foreground">
                   {fromValidations > 0
@@ -99,8 +99,8 @@ export function ReputationKpi({
         >
           <p className="text-sm font-medium">How reputation is earned</p>
           <p className="mt-1 text-xs leading-5 text-muted-foreground">
-            Points are awarded from real activity. Your level is calculated from
-            the sum of these events.
+            Points record contribution. They do not grant Mentor recognition
+            or a seat on the Founding Mentor Council.
           </p>
           <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">
             {(

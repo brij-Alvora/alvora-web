@@ -4,11 +4,13 @@ import { redirect } from "next/navigation";
 import { FeedbackSnapshotBlock } from "@/components/projects/feedback-snapshot";
 import { ProjectHealthBadge } from "@/components/projects/project-health";
 import { ReviewList } from "@/components/review/review-list";
+import { TrustAnchorCard } from "@/components/trust/trust-anchor-card";
 import { Card, CardContent } from "@/components/ui/card";
 import { missingTargetRedirect } from "@/lib/notifications/missing-target";
 import { getProjectByIdForOwner } from "@/lib/project/queries";
 import { getProjectInsights } from "@/lib/projects/workspace";
 import { getReviewsForProject } from "@/lib/review/queries";
+import { loadProjectTrustAnchor } from "@/lib/trust-anchor/load";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 
@@ -31,9 +33,10 @@ export default async function ProjectFeedbackPage({ params }: PageProps) {
   const project = await getProjectByIdForOwner(id);
   if (!project) redirect(missingTargetRedirect("project"));
 
-  const [insights, reviews] = await Promise.all([
+  const [insights, reviews, trustAnchor] = await Promise.all([
     getProjectInsights(project.id),
     getReviewsForProject(project.id),
+    loadProjectTrustAnchor(project.id),
   ]);
 
   return (
@@ -62,6 +65,8 @@ export default async function ProjectFeedbackPage({ params }: PageProps) {
           <Link href="/projects">Back to workspace</Link>
         </Button>
       </div>
+
+      {trustAnchor ? <TrustAnchorCard anchor={trustAnchor} /> : null}
 
       {insights ? (
         <Card className="shadow-sm">

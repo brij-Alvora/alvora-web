@@ -18,6 +18,8 @@ import { getReviewerIdsForRequest, notifyUsers } from "@/lib/notifications/dispa
 import { parseExpertiseInput } from "@/lib/mentors/expertise";
 import { mapProfile } from "@/lib/profile/map-profile";
 import { awardValidationCompleted } from "@/lib/reputation/award";
+import { canGrantMentor } from "@/lib/reputation/eligibility";
+import { syncMentorEligibility } from "@/lib/reputation/sync-eligibility";
 import {
   restoreReputationForReview,
   reverseReputationForReview,
@@ -154,6 +156,7 @@ export async function setAccountStatusAction(
     suspended: "User suspended",
     banned: "User banned",
   };
+  await syncMentorEligibility(mapped.authId);
   return { success: labels[status] };
 }
 
@@ -227,6 +230,98 @@ export async function setFoundingMentorAction(
       ? "Marked as Founding Mentor"
       : "Founding Mentor removed",
   };
+}
+
+export async function grantMentorAction(
+  profileId: string,
+): Promise<AdminActionResult> {
+  const { user } = await requireAdmin();
+  const mapped = await authUserIdForProfile(profileId);
+  if (!mapped) return { error: "User not found" };
+  if (
+    !canGrantMentor({
+      mentorStatus: mapped.profile.mentor_status,
+      accountStatus: mapped.profile.account_status,
+    })
+  ) {
+    return mapped.profile.account_status === "active"
+      ? { error: "This member is not mentor eligible" }
+      : { error: "Account standing must be active before this grant" };
+  }
+
+  const admin = createAdminClient();
+  const grantedAt = new Date().toISOString();
+  const { error } = await admin
+    .from("profiles")
+    .update({
+      mentor_status: "mentor",
+      mentor_granted_at: grantedAt,
+      mentor_granted_by: user.id,
+      updated_at: grantedAt,
+    })
+    .eq("id", mapped.profile.id);
+  if (error) return { error: toUserSafeError(error, "Could not grant Mentor") };
+
+  await logModerationAction({
+    adminId: user.id,
+    entityType: "user",
+    entityId: mapped.profile.id,
+    action: "grant_mentor",
+  });
+  await createNotification({
+    userId: mapped.authId,
+    type: "mentor_granted",
+    title: "Mentor recognition",
+    message: "Alvora granted you Mentor recognition.",
+    href: "/reputation",
+    entityType: "user",
+    entityId: `mentor:${mapped.profile.id}:${grantedAt}`,
+  });
+
+  revalidateAdmin();
+  revalidatePath(`/admin/users/${mapped.profile.id}`);
+  revalidatePath(`/u/${mapped.profile.username}`);
+  revalidatePath("/reputation");
+  return { success: "Mentor granted" };
+}
+
+export async function revokeMentorAction(
+  profileId: string,
+): Promise<AdminActionResult> {
+  const { user } = await requireAdmin();
+  const mapped = await authUserIdForProfile(profileId);
+  if (!mapped) return { error: "User not found" };
+  if (mapped.profile.mentor_status !== "mentor") {
+    return { error: "This member does not hold a Mentor grant" };
+  }
+
+  const admin = createAdminClient();
+  const now = new Date().toISOString();
+  const { error } = await admin
+    .from("profiles")
+    .update({
+      mentor_status: mapped.profile.mentor_eligible_at
+        ? "mentor_eligible"
+        : "builder",
+      mentor_granted_at: null,
+      mentor_granted_by: null,
+      updated_at: now,
+    })
+    .eq("id", mapped.profile.id);
+  if (error) return { error: toUserSafeError(error, "Could not revoke Mentor") };
+
+  await logModerationAction({
+    adminId: user.id,
+    entityType: "user",
+    entityId: mapped.profile.id,
+    action: "revoke_mentor",
+  });
+
+  revalidateAdmin();
+  revalidatePath(`/admin/users/${mapped.profile.id}`);
+  revalidatePath(`/u/${mapped.profile.username}`);
+  revalidatePath("/reputation");
+  return { success: "Mentor grant revoked" };
 }
 
 export async function adminUpdateValidationStatusAction(

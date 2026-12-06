@@ -1,7 +1,6 @@
 import { createNotification } from "@/lib/notifications/create";
 import type { NotificationType } from "@/lib/notifications/types";
 import { mapProject } from "@/lib/project/map-project";
-import { calculateReputation } from "@/lib/reputation/calculator";
 import { mapSupportTicket } from "@/lib/support/map-ticket";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { NotificationEntityType } from "@/lib/supabase/types";
@@ -48,17 +47,12 @@ export async function backfillUserNotifications(userId: string): Promise<void> {
       });
     };
 
-    const [
-      { data: requestRows },
-      { data: projectRows },
-      { data: ticketRows },
-      reputation,
-    ] = await Promise.all([
-      admin.from("validation_requests").select("*").eq("requested_by", userId),
-      admin.from("projects").select("*").eq("owner_id", userId),
-      admin.from("support_tickets").select("*").eq("user_id", userId),
-      calculateReputation(userId),
-    ]);
+    const [{ data: requestRows }, { data: projectRows }, { data: ticketRows }] =
+      await Promise.all([
+        admin.from("validation_requests").select("*").eq("requested_by", userId),
+        admin.from("projects").select("*").eq("owner_id", userId),
+        admin.from("support_tickets").select("*").eq("user_id", userId),
+      ]);
 
     const requests = (requestRows ?? [])
       .map((row) => mapValidationRequest(row as Record<string, unknown>))
@@ -140,19 +134,6 @@ export async function backfillUserNotifications(userId: string): Promise<void> {
         entityType: "project",
         entityId: project.id,
         createdAt: project.published_at ?? project.created_at,
-      });
-    }
-
-    if (reputation.level !== "Builder") {
-      const levelEvent = reputation.events.at(-1) ?? reputation.events[0];
-      await notify({
-        type: "reputation_level_up",
-        title: `You reached ${reputation.level}`,
-        message: `Your reputation is now ${reputation.total_points} points.`,
-        href: "/reputation",
-        entityType: "user",
-        entityId: `level:${reputation.level}`,
-        createdAt: levelEvent?.created_at,
       });
     }
 

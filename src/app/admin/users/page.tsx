@@ -61,6 +61,12 @@ export default async function AdminUsersPage({ searchParams }: PageProps) {
       if (city && cityLabel(place) !== city) return false;
       if (region && regionLabel(place) !== region) return false;
       if (mentor === "founding" && !row.profile.is_founding_mentor) return false;
+      if (mentor === "eligible" && row.profile.mentor_status !== "mentor_eligible") {
+        return false;
+      }
+      if (mentor === "granted" && row.profile.mentor_status !== "mentor") {
+        return false;
+      }
       return true;
     })
     .sort((a, b) => {
@@ -98,7 +104,11 @@ export default async function AdminUsersPage({ searchParams }: PageProps) {
           {
             name: "mentor",
             label: "All users",
-            options: [{ value: "founding", label: "Founding Mentors" }],
+            options: [
+              { value: "eligible", label: "Mentor eligible" },
+              { value: "granted", label: "Granted Mentors" },
+              { value: "founding", label: "Founding Mentors" },
+            ],
           },
         ]}
       />
@@ -127,6 +137,11 @@ export default async function AdminUsersPage({ searchParams }: PageProps) {
                       : ""}
                     {row.profile.role === "admin" ? " · Admin" : ""}
                     {row.profile.is_founding_mentor ? " · Founding Mentor" : ""}
+                    {row.profile.mentor_status === "mentor"
+                      ? " · Mentor"
+                      : row.profile.mentor_status === "mentor_eligible"
+                        ? " · Mentor eligible"
+                        : ""}
                   </p>
                 </div>
                 <UserActions
@@ -134,6 +149,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps) {
                   username={row.profile.username}
                   status={row.profile.account_status}
                   isFoundingMentor={row.profile.is_founding_mentor}
+            mentorStatus={row.profile.mentor_status}
                 />
               </CardContent>
             </Card>

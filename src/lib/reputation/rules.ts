@@ -41,12 +41,19 @@ export const REPUTATION_EVENT_LABELS: Record<ReputationEventType, string> = {
 
 export const PROFILE_COMPLETION_THRESHOLD = 75;
 
+/**
+ * Internal contribution bands. Crossing one does not grant Mentor or
+ * Founding Mentor Council. The 1,000-point band only marks eligibility
+ * for a later grant.
+ */
+export const MENTOR_ELIGIBILITY_POINTS = 1000;
+
 export const REPUTATION_LEVELS = [
   { name: "Builder", min: 0, max: 99 },
   { name: "Contributor", min: 100, max: 249 },
   { name: "Creator", min: 250, max: 499 },
   { name: "Expert", min: 500, max: 999 },
-  { name: "Mentor", min: 1000, max: null },
+  { name: "Eligible", min: MENTOR_ELIGIBILITY_POINTS, max: null },
 ] as const;
 
 export type ReputationLevelName = (typeof REPUTATION_LEVELS)[number]["name"];

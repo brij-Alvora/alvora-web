@@ -6,6 +6,7 @@ import { ReputationHistory } from "@/components/reputation/reputation-history";
 import { getMentorContributionMap } from "@/lib/mentors/contributions";
 import { getCurrentProfile } from "@/lib/profile/queries";
 import { calculateReputation } from "@/lib/reputation/calculator";
+import { memberStanding } from "@/lib/reputation/standing";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -37,8 +38,8 @@ export default async function ReputationPage() {
           Reputation
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Points are awarded from real activity. Your level is calculated from
-          the sum of these events.
+          Points record contribution. Mentor recognition is granted. Founding
+          Mentor Council is by invitation.
         </p>
       </div>
       {profile?.is_founding_mentor ? (
@@ -51,9 +52,10 @@ export default async function ReputationPage() {
       ) : null}
       <ReputationCard
         totalPoints={reputation.total_points}
-        level={reputation.level}
-        nextLevel={reputation.next_level}
-        progress={reputation.progress}
+        standing={memberStanding({
+          isFoundingMentor: profile?.is_founding_mentor === true,
+          mentorStatus: profile?.mentor_status,
+        })}
         recentEvent={reputation.events[0] ?? null}
       />
       <section className="space-y-3">

@@ -8,6 +8,7 @@ import { RecentAchievements } from "@/components/reputation/recent-achievements"
 import type { MentorContributionMetrics } from "@/lib/mentors/contributions";
 import type { DiscoverProject } from "@/lib/discover/queries";
 import type { ReputationSnapshot } from "@/lib/reputation/calculator";
+import { publicStanding } from "@/lib/reputation/standing";
 import type { Profile } from "@/lib/supabase/types";
 import {
   displayUrlHost,
@@ -142,15 +143,22 @@ export function ProfileView({
                 Reputation
               </p>
               <p className="mt-1 text-2xl font-semibold tracking-tight">
-                {reputation.level}
+                {publicStanding({
+                  isFoundingMentor: profile.is_founding_mentor,
+                  mentorStatus: profile.mentor_status,
+                })}
               </p>
               <p className="text-sm text-muted-foreground">
                 {reputation.total_points}{" "}
-                {reputation.total_points === 1 ? "point" : "points"}
+                {reputation.total_points === 1 ? "point" : "points"} from
+                contribution
               </p>
             </div>
             <span className="rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-              {reputation.level}
+              {publicStanding({
+                isFoundingMentor: profile.is_founding_mentor,
+                mentorStatus: profile.mentor_status,
+              })}
             </span>
           </div>
           <div>

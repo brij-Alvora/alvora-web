@@ -6,6 +6,7 @@ import { missingTargetRedirect } from "@/lib/notifications/missing-target";
 import { getPublishedProjectBySlug } from "@/lib/project/queries";
 import { getProfileByAuthId } from "@/lib/profile/queries";
 import { getPublicProjectInsights } from "@/lib/projects/workspace";
+import { loadProjectTrustAnchor } from "@/lib/trust-anchor/load";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -35,9 +36,10 @@ export default async function PublicProjectPage({ params }: PageProps) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const [owner, performance] = await Promise.all([
+  const [owner, performance, trustAnchor] = await Promise.all([
     getProfileByAuthId(project.owner_id),
     getPublicProjectInsights(project.id),
+    loadProjectTrustAnchor(project.id),
   ]);
 
   return (
@@ -46,6 +48,7 @@ export default async function PublicProjectPage({ params }: PageProps) {
         project={project}
         owner={owner}
         performance={performance}
+        trustAnchor={trustAnchor}
         signedIn={Boolean(user)}
         isOwner={user?.id === project.owner_id}
       />

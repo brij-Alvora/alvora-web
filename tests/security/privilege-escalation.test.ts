@@ -35,6 +35,10 @@ function memberProfile(overrides: Partial<Profile> = {}): Profile {
     role: "user",
     account_status: "active",
     is_founding_mentor: false,
+    mentor_status: "builder",
+    mentor_eligible_at: null,
+    mentor_granted_at: null,
+    mentor_granted_by: null,
     expertise: [],
     mentor_statement: null,
     why_i_mentor: null,
@@ -97,6 +101,10 @@ describe("privilege escalation is impossible for members", () => {
       account_status: "active",
       reputation_score: null,
       is_founding_mentor: false,
+      mentor_status: "builder",
+      mentor_eligible_at: null,
+      mentor_granted_at: null,
+      mentor_granted_by: null,
     });
   });
 

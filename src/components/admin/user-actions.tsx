@@ -5,9 +5,12 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
 import {
+  grantMentorAction,
+  revokeMentorAction,
   setAccountStatusAction,
   setFoundingMentorAction,
 } from "@/lib/actions/admin";
+import { canGrantMentor, type MentorStatus } from "@/lib/reputation/eligibility";
 import { formatExpertise } from "@/lib/mentors/expertise";
 import { toast } from "@/lib/toast";
 import type { AccountStatus } from "@/lib/supabase/types";
@@ -20,6 +23,7 @@ type UserActionsProps = {
   username: string;
   status: AccountStatus;
   isFoundingMentor: boolean;
+  mentorStatus?: MentorStatus;
   expertise?: string[];
 };
 
@@ -28,6 +32,7 @@ export function UserActions({
   username,
   status,
   isFoundingMentor,
+  mentorStatus = "builder",
   expertise,
 }: UserActionsProps) {
   const router = useRouter();
@@ -46,6 +51,22 @@ export function UserActions({
       router.refresh();
     });
   };
+
+  const grantMentor = (grant: boolean) => {
+    startTransition(async () => {
+      const result = grant
+        ? await grantMentorAction(profileId)
+        : await revokeMentorAction(profileId);
+      if (result.error) toast(result.error, "error");
+      else toast(result.success ?? "Updated");
+      router.refresh();
+    });
+  };
+
+  const grantAllowed = canGrantMentor({
+    mentorStatus,
+    accountStatus: status,
+  });
 
   const setMentor = (next: boolean, includeExpertise: boolean) => {
     startTransition(async () => {
@@ -116,6 +137,38 @@ export function UserActions({
             Reactivate
           </Button>
         ) : null}
+      </div>
+      <div className="space-y-2 border-t border-border pt-3">
+        <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          Mentor
+        </p>
+        <p className="text-sm text-muted-foreground">
+          {mentorStatus === "mentor"
+            ? "Granted Mentor"
+            : mentorStatus === "mentor_eligible"
+              ? "Mentor eligible"
+              : "Builder"}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {mentorStatus === "mentor" ? (
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={isPending}
+              onClick={() => grantMentor(false)}
+            >
+              Revoke Mentor
+            </Button>
+          ) : mentorStatus === "mentor_eligible" ? (
+            <Button
+              size="sm"
+              disabled={isPending || !grantAllowed}
+              onClick={() => grantMentor(true)}
+            >
+              {grantAllowed ? "Grant Mentor" : "Grant waits on account standing"}
+            </Button>
+          ) : null}
+        </div>
       </div>
       <div className="space-y-2 border-t border-border pt-3">
         <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">

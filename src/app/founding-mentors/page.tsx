@@ -150,6 +150,11 @@ export default async function FoundingMentorsPage() {
               become the reference for every review that follows. Without that
               reference, public beta arrives as a pile of opinions.
             </p>
+            <p>
+              The Founding Mentor Council is invitation-only. A seat is
+              stewardship of the standard. It is not a reward for how much
+              activity someone logs.
+            </p>
           </div>
         </section>
 

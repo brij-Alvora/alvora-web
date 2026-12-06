@@ -72,7 +72,7 @@ export function WorkspaceKpis({ totals, focus }: WorkspaceKpisProps) {
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
       <ReputationKpi
         points={totals.reputationPoints}
-        level={totals.reputationLevel}
+        standing={totals.reputationLevel}
         fromValidations={totals.reputationFromProjects}
         fromReviews={totals.reputationFromReviews}
       />

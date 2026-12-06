@@ -2,7 +2,6 @@ import { revalidatePath } from "next/cache";
 
 import { createNotification } from "@/lib/notifications/create";
 import { getProfileCompletion } from "@/lib/profile/presentation";
-import { calculateReputation } from "@/lib/reputation/calculator";
 import {
   countPairwiseReviewAwards,
   countUserEvents,
@@ -39,7 +38,6 @@ export async function awardReputationEvent(input: {
   metadata?: ReputationMetadata;
 }): Promise<boolean> {
   try {
-    const before = await calculateReputation(input.userId);
     const result = await insertReputationEvent(input);
     if (result.error) return false;
     if (result.created) {
@@ -55,18 +53,10 @@ export async function awardReputationEvent(input: {
         entityType: "user",
         entityId: `${input.eventType}:${input.sourceId}`,
       });
-      const after = await calculateReputation(input.userId);
-      if (before.level !== after.level) {
-        await createNotification({
-          userId: input.userId,
-          type: "reputation_level_up",
-          title: `You reached ${after.level}`,
-          message: `Your reputation is now ${after.total_points} points.`,
-          href: "/reputation",
-          entityType: "user",
-          entityId: `level:${after.level}`,
-        });
-      }
+      const { syncMentorEligibility } = await import(
+        "@/lib/reputation/sync-eligibility"
+      );
+      await syncMentorEligibility(input.userId);
     }
     return result.created;
   } catch (error) {

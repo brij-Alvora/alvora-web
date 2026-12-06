@@ -44,6 +44,7 @@ export function categoryForNotificationType(
     case "review_published":
       return "reviewer";
     case "review_appreciated":
+    case "mentor_granted":
       return "mentor";
     default:
       return "system";

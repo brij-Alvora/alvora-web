@@ -39,6 +39,12 @@ export function mapReview(row: Record<string, unknown> | null): Review | null {
         : row.moderation_status === "flagged"
           ? "flagged"
           : "visible",
+    review_source:
+      row.review_source === "mentor"
+        ? "mentor"
+        : row.review_source === "builder"
+          ? "builder"
+          : null,
     created_at: asString(row.created_at),
   };
 }

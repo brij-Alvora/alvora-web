@@ -10,9 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 type ReputationCardProps = {
   totalPoints: number;
-  level: string;
-  nextLevel: string | null;
-  progress: number;
+  standing: string;
   recentEvent?: ReputationEvent | null;
   showHistoryLink?: boolean;
 };
@@ -25,9 +23,7 @@ function eventLabel(event: ReputationEvent) {
 
 export function ReputationCard({
   totalPoints,
-  level,
-  nextLevel,
-  progress,
+  standing,
   recentEvent = null,
   showHistoryLink = false,
 }: ReputationCardProps) {
@@ -39,37 +35,23 @@ export function ReputationCard({
             <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               Reputation
             </p>
-            <p className="mt-1 text-2xl font-semibold tracking-tight">{level}</p>
+            <p className="mt-1 text-2xl font-semibold tracking-tight">
+              {standing}
+            </p>
             <p className="text-sm text-muted-foreground">
-              {totalPoints} {totalPoints === 1 ? "point" : "points"}
+              {totalPoints} {totalPoints === 1 ? "point" : "points"} from
+              contribution
             </p>
           </div>
           <span className="rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-            {level}
+            {standing}
           </span>
         </div>
 
-        <div>
-          <div className="mb-2 flex items-baseline justify-between gap-3">
-            <p className="text-sm text-muted-foreground">
-              {nextLevel ? `Progress to ${nextLevel}` : "Top level reached"}
-            </p>
-            <p className="text-sm font-semibold tabular-nums">{progress}%</p>
-          </div>
-          <div
-            className="h-2 overflow-hidden rounded-full bg-secondary"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={progress}
-            aria-label={nextLevel ? `Progress to ${nextLevel}` : "Reputation progress"}
-          >
-            <div
-              className="h-full rounded-full bg-primary"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-        </div>
+        <p className="text-sm leading-6 text-muted-foreground">
+          Points record contribution. Mentor recognition is granted. Founding
+          Mentor Council is by invitation.
+        </p>
 
         {recentEvent ? (
           <p className="text-sm text-muted-foreground">

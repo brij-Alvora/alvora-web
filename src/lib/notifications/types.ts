@@ -20,6 +20,7 @@ export const NOTIFICATION_TYPES = [
   "review_published",
   "review_appreciated",
   "validation_needs_assignment",
+  "mentor_granted",
 ] as const;
 
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
@@ -46,6 +47,7 @@ export const NOTIFICATION_TYPE_LABELS: Record<NotificationType, string> = {
   review_published: "Review published",
   review_appreciated: "Review appreciated",
   validation_needs_assignment: "Needs assignment",
+  mentor_granted: "Mentor recognition",
 };
 
 export function isNotificationType(value: string): value is NotificationType {

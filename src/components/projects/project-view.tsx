@@ -8,16 +8,19 @@ import { displayUrlHost } from "@/lib/profile/presentation";
 import { SignupGate } from "@/components/discover/signup-gate";
 import { ReportButton } from "@/components/reports/report-button";
 import { ProjectInsights } from "@/components/projects/project-insights";
+import { TrustAnchorCard } from "@/components/trust/trust-anchor-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { ProjectThumbnail } from "@/components/projects/project-thumbnail";
 import type { ProjectPerformance } from "@/lib/projects/performance";
+import type { TrustAnchor } from "@/lib/trust-anchor/build";
 
 type ProjectViewProps = {
   project: Project;
   owner: Profile | null;
   performance?: ProjectPerformance | null;
+  trustAnchor?: TrustAnchor | null;
   signedIn?: boolean;
   isOwner?: boolean;
 };
@@ -26,6 +29,7 @@ export function ProjectView({
   project,
   owner,
   performance,
+  trustAnchor = null,
   signedIn = false,
   isOwner = false,
 }: ProjectViewProps) {
@@ -122,6 +126,8 @@ export function ProjectView({
           </div>
         </CardContent>
       </Card>
+
+      {trustAnchor ? <TrustAnchorCard anchor={trustAnchor} /> : null}
 
       {performance ? <ProjectInsights performance={performance} /> : null}
 

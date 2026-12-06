@@ -53,6 +53,13 @@ export function mapProfile(row: Record<string, unknown> | null): Profile | null 
         ? row.account_status
         : "active",
     is_founding_mentor: row.is_founding_mentor === true,
+    mentor_status:
+      row.mentor_status === "mentor" || row.mentor_status === "mentor_eligible"
+        ? row.mentor_status
+        : "builder",
+    mentor_eligible_at: asNullableString(row.mentor_eligible_at),
+    mentor_granted_at: asNullableString(row.mentor_granted_at),
+    mentor_granted_by: asNullableString(row.mentor_granted_by),
     expertise: asExpertise(row.expertise),
     mentor_statement: asNullableString(row.mentor_statement),
     why_i_mentor: asNullableString(row.why_i_mentor),

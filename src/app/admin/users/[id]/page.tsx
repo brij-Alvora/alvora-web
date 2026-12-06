@@ -101,6 +101,15 @@ export default async function AdminUserDetailPage({ params }: PageProps) {
               },
               { label: "Status", value: row.profile.account_status },
               {
+                label: "Mentor status",
+                value:
+                  row.profile.mentor_status === "mentor"
+                    ? "Mentor"
+                    : row.profile.mentor_status === "mentor_eligible"
+                      ? "Mentor eligible"
+                      : "Builder",
+              },
+              {
                 label: "Founding Mentor",
                 value: row.profile.is_founding_mentor ? "Yes" : "No",
               },
@@ -120,6 +129,7 @@ export default async function AdminUserDetailPage({ params }: PageProps) {
             username={row.profile.username}
             status={row.profile.account_status}
             isFoundingMentor={row.profile.is_founding_mentor}
+            mentorStatus={row.profile.mentor_status}
             expertise={row.profile.expertise}
           />
         </CardContent>

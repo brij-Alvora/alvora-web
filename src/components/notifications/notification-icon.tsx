@@ -45,6 +45,7 @@ const ICONS: Record<NotificationType, LucideIcon> = {
   review_published: Globe,
   review_appreciated: Heart,
   validation_needs_assignment: Shield,
+  mentor_granted: BadgeCheck,
 };
 
 export function NotificationIcon({ type }: { type: NotificationType }) {
