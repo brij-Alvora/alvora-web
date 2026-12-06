@@ -60,7 +60,9 @@ describe("lifecycle copy", () => {
     expect(LIFECYCLE_COPY.requestReceived.subject).toBe(
       "Validation request received",
     );
-    expect(LIFECYCLE_COPY.reviewerAssigned.subject).toBe("Reviewer assigned");
+    expect(LIFECYCLE_COPY.reviewerAssigned.subject).toBe(
+      "Someone has been assigned to review your project",
+    );
     expect(LIFECYCLE_COPY.reviewStarted.subject).toBe(
       "Your project is now under review",
     );

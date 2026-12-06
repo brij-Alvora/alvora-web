@@ -185,7 +185,7 @@ export async function submitReviewAction(
       userId: ownerId,
       type: "project_score_updated",
       title: "Project score updated",
-      message: `${projectTitle} is now ${scoreChange.next} from reviewer ratings.`,
+      message: `${projectTitle} is now ${scoreChange.next} from these reviews.`,
       href: `/projects/${request.project_id}/feedback`,
       entityType: "project",
       entityId: `${request.project_id}:${scoreChange.next}:${review.id}`,

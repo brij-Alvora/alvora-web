@@ -254,9 +254,9 @@ function scopeSentence(
   ];
   const title = ids.length === 1 ? requestTitles[ids[0]]?.trim() : "";
   if (title) {
-    return `Independent reviewers read the published project and the request "${title}".`;
+    return `Independent reviews of this published project and the request "${title}".`;
   }
-  return "Independent reviewers read the published project.";
+  return "Independent reviews of this published project.";
 }
 
 function consensusLines(

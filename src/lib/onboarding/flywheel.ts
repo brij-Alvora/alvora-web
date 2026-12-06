@@ -56,7 +56,7 @@ export function flywheelSteps(progress: FlywheelProgress): FlywheelStep[] {
   const profile: FlywheelStep = {
     id: "profile",
     title: "Complete your profile",
-    body: "Add a headline so builders and reviewers know who you are.",
+    body: "Add a headline so builders and mentors know who you are.",
     href: FLYWHEEL_PATHS.profile,
     cta: "Complete profile",
     done: progress.profileComplete,
@@ -67,8 +67,8 @@ export function flywheelSteps(progress: FlywheelProgress): FlywheelStep[] {
       profile,
       {
         id: "queue",
-        title: "Open the validation queue",
-        body: "Open requests from builders are waiting for a written review.",
+        title: "Reviews waiting for validation",
+        body: "Builders have published work that is waiting for a written review.",
         href: FLYWHEEL_PATHS.reviewQueue,
         cta: "Open queue",
         done: progress.hasSubmittedReview,
@@ -76,7 +76,7 @@ export function flywheelSteps(progress: FlywheelProgress): FlywheelStep[] {
       {
         id: "review",
         title: "Submit your first review",
-        body: "Write named feedback on an open request. That is how you join the network as a reviewer.",
+        body: "Write named feedback on a validation request. That review is a Builder review until Mentor recognition is granted.",
         href: FLYWHEEL_PATHS.reviewQueue,
         cta: "Write a review",
         done: progress.hasSubmittedReview,
@@ -89,7 +89,7 @@ export function flywheelSteps(progress: FlywheelProgress): FlywheelStep[] {
     {
       id: "publish",
       title: "Publish a project",
-      body: "Drafts stay private. Publishing puts your work where reviewers can find it.",
+      body: "Drafts stay private. Publishing puts your work where builders and mentors can review it.",
       href: FLYWHEEL_PATHS.publish,
       cta: "Publish project",
       done: progress.hasPublishedProject,

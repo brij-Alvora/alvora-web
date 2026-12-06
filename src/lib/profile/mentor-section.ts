@@ -4,12 +4,12 @@ export type MentorSectionVisibility = "hidden" | "collapsed" | "expanded";
 
 export const REVIEWER_MENTOR_PROFILE_COPY = [
   "You can write reviews with this account. Add review expertise if you'd like builders to understand what you review best.",
-  "This does not make you a Founding Mentor.",
+  "This does not place you on the Founding Mentor Council, and it does not grant Mentor.",
 ] as const;
 
 export const FOUNDING_MENTOR_PROFILE_COPY = [
-  "Part of your Founding Mentor credential.",
-  "Granted by Alvora, not claimed here.",
+  "Part of your Founding Mentor Council seat.",
+  "Granted by invitation. A Mentor grant is separate.",
 ] as const;
 
 export function mentorSectionVisibility(input: {

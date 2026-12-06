@@ -23,10 +23,9 @@ export function DiscoverHero({ stats, signedIn = false }: DiscoverHeroProps) {
           Public proof for AI builders.
         </h1>
         <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Alvora is where shipped AI work receives named, written review.
-          Reviewers judge the project. Mentors are reviewers whose judgment
-          carries weight. Founding Mentors are selected to set the standard —
-          a credential, not a booking link.
+          Builders publish work and request validation. Builders and Mentors
+          write the reviews. Those reviews become a Trust Anchor. Founding
+          Mentor Council members are invited to steward the standard.
         </p>
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg">
@@ -44,16 +43,16 @@ export function DiscoverHero({ stats, signedIn = false }: DiscoverHeroProps) {
                 signedIn ? FLYWHEEL_PATHS.reviewQueue : registerHref("reviewer")
               }
             >
-              Start reviewing
+              Write reviews
             </Link>
           </Button>
         </div>
       </div>
       <dl className="relative mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatCounter value={stats.projects} label="Projects" />
-        <StatCounter value={stats.mentors} label="Reviewers" />
+        <StatCounter value={stats.mentors} label="Mentors" />
         <StatCounter value={stats.reviews} label="Reviews" />
-        <StatCounter value={stats.foundingMentors} label="Founding Mentors" />
+        <StatCounter value={stats.foundingMentors} label="Council" />
       </dl>
     </section>
   );

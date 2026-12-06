@@ -85,7 +85,7 @@ describe("buildTrustAnchor", () => {
     expect(result?.outcome).toBe(TRUST_ANCHOR_OUTCOMES.further);
     expect(result?.reviewedOn).toBe("Dec 2026");
     expect(result?.scope).toBe(
-      'Independent reviewers read the published project and the request "First-run onboarding".',
+      'Independent reviews of this published project and the request "First-run onboarding".',
     );
     expect(result?.validated.lines).toEqual([]);
   });
@@ -262,7 +262,7 @@ describe("buildTrustAnchor", () => {
       requestTitles: { a: "One", b: "Two" },
     });
     expect(mixed?.scope).toBe(
-      "Independent reviewers read the published project.",
+      "Independent reviews of this published project.",
     );
   });
 });

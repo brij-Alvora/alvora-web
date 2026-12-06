@@ -33,7 +33,7 @@ export function SiteFooter() {
             Discover
           </Link>
           <Link href="/founding-mentors" className="hover:text-foreground">
-            Founding Mentors
+            Founding Mentor Council
           </Link>
           <Link href="/privacy" className="hover:text-foreground">
             Privacy

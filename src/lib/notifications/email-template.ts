@@ -2,7 +2,7 @@ import type { NotificationCategory } from "@/lib/notifications/categories";
 
 const EYEBROW: Record<NotificationCategory, string> = {
   builder: "For builders",
-  reviewer: "For reviewers",
+  reviewer: "For your reviews",
   mentor: "For mentors",
   system: "Alvora system",
 };

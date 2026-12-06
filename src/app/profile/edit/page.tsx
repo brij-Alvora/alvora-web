@@ -97,7 +97,7 @@ export default async function EditProfilePage({ searchParams }: PageProps) {
         continueHref={continueHref}
         continueLabel={
           continueHref === "/validations"
-            ? "Open validation queue"
+            ? "Reviews waiting for validation"
             : "Publish a project"
         }
       />

@@ -17,28 +17,28 @@ export const LIFECYCLE_COPY = {
     category: "builder",
     subject: "Validation request received",
     message:
-      "Your validation request has been received.\n\nFor this founding cohort, Alvora matches each request with a reviewer.",
+      "Your validation request has been received.\n\nFor this founding cohort, Alvora matches each request with a Builder or a Mentor.",
     ctaLabel: "View Request",
   },
   reviewerAssigned: {
     type: "reviewer_assigned",
     category: "builder",
-    subject: "Reviewer assigned",
-    message: "A reviewer has been assigned to your project.",
+    subject: "Someone has been assigned to review your project",
+    message: "Someone has been assigned to review your project.",
     ctaLabel: "View Request",
   },
   reviewStarted: {
     type: "review_started",
     category: "builder",
     subject: "Your project is now under review",
-    message: "A reviewer has started reviewing your submission.",
+    message: "Someone has started reviewing your project.",
     ctaLabel: "View Request",
   },
   reviewReady: {
     type: "review_received",
     category: "builder",
     subject: "Your review is ready",
-    message: "Your review is ready.",
+    message: "Your review is ready. The project’s Trust Anchor now includes this review.",
     ctaLabel: "View Review",
   },
   opportunity: {

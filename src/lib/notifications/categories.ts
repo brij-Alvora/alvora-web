@@ -12,7 +12,7 @@ export type NotificationCategory = (typeof NOTIFICATION_CATEGORIES)[number];
 export const NOTIFICATION_CATEGORY_LABELS: Record<NotificationCategory, string> =
   {
     builder: "Builder",
-    reviewer: "Reviewer",
+    reviewer: "Reviews",
     mentor: "Mentor",
     system: "System",
   };

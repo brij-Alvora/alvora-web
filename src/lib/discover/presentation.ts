@@ -44,7 +44,7 @@ export const MENTOR_SORT_OPTIONS: Array<{ id: MentorSort; label: string }> = [
   { id: "most_active", label: "Most Active" },
   { id: "highest_rated", label: "Highest Rated" },
   { id: "newest", label: "Newest" },
-  { id: "founding", label: "Founding Mentors" },
+  { id: "founding", label: "Council" },
 ];
 
 export function parseDiscoverTab(value: string): DiscoverTab {

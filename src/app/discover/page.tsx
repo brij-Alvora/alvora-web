@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Discover · Alvora",
   description:
-    "Public proof for AI builders. Browse shipped work with named written reviews from reviewers, mentors, and Founding Mentors.",
+    "Public proof for AI builders. Browse shipped work, Builder reviews, Mentor reviews, and the Founding Mentor Council.",
 };
 
 type PageProps = {

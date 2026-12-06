@@ -20,8 +20,8 @@ export function WhatIsAlvora() {
             What is Alvora?
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Builders publish projects. Alvora is where they get a written review
-            they can trust.
+            Builders publish AI work and request validation. Builders and
+            Mentors write the reviews. Those reviews become a Trust Anchor.
           </p>
         </div>
 
@@ -32,8 +32,9 @@ export function WhatIsAlvora() {
             title="What is Alvora?"
           />
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Builders publish projects, request validation, receive expert review,
-            and build credibility through work that survives scrutiny.
+            A builder publishes a project, requests validation, and receives
+            reviews. The Trust Anchor is the public record of those reviews.
+            Founding Mentor Council members are invited to steward the standard.
           </p>
         </div>
 
@@ -47,7 +48,7 @@ export function WhatIsAlvora() {
             variant="outline"
             className="w-full sm:w-auto"
           >
-            <Link href="/founding-mentors">Become a Founding Mentor</Link>
+            <Link href="/founding-mentors">Founding Mentor Council</Link>
           </Button>
         </div>
       </div>

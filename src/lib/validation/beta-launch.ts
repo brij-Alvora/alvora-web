@@ -4,8 +4,8 @@ export const PUBLISH_BEFORE_VALIDATION =
 export const REVIEW_REQUESTED_TITLE = "Review requested.";
 
 export const REVIEW_REQUESTED_COPY = [
-  "For this founding cohort, Alvora matches every validation request with a reviewer.",
-  "You'll be notified when a reviewer accepts or begins reviewing.",
+  "For this founding cohort, Alvora matches every validation request with a Builder or a Mentor.",
+  "You'll be notified when that person accepts or begins the review.",
 ] as const;
 
 export const REVIEWER_EMPTY_QUEUE_COPY = [

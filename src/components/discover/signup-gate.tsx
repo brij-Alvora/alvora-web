@@ -94,7 +94,7 @@ export function SignupModal({
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {intent === "reviewer"
-            ? "Create an account, confirm your email, complete your profile, then open the validation queue."
+            ? "Create an account, confirm your email, complete your profile, then open reviews waiting for validation."
             : "Create an account, confirm your email, complete your profile, then publish a project and request validation."}
         </p>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">

@@ -115,7 +115,7 @@ export function ReviewForm({ validationRequestId }: ReviewFormProps) {
         <Label htmlFor="improvement_areas">Improvement areas</Label>
         <Textarea
           id="improvement_areas"
-          placeholder="Gaps, risks, or friction reviewers should flag."
+          placeholder="Gaps, risks, or friction to flag."
           {...register("improvement_areas")}
         />
         {errors.improvement_areas ? (

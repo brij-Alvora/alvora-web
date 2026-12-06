@@ -81,7 +81,7 @@ export function profileSchemaFor(isFoundingMentor: boolean) {
         code: "custom",
         path: ["mentor_statement"],
         message:
-          "Founding Mentors need a mentor statement of at least 20 characters.",
+          "Founding Mentor Council members need a mentor statement of at least 20 characters.",
       });
     }
   });

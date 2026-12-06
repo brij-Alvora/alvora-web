@@ -36,7 +36,7 @@ describe("validation request created", () => {
     expect(builder?.userIds).toEqual(["builder", "owner"]);
     expect(builder?.title).toBe("Validation request received");
     expect(builder?.message).toContain(
-      "For this founding cohort, Alvora matches each request with a reviewer.",
+      "For this founding cohort, Alvora matches each request with a Builder or a Mentor.",
     );
     expect(builder?.ctaLabel).toBe("View Request");
     expect(builder?.href).toBe(`/validations/${requestId}`);
@@ -72,8 +72,12 @@ describe("reviewer assignment", () => {
     expect(statusForAssignment("assigned")).toBe("assigned");
     expect(statusForAssignment("in_review")).toBeNull();
     expect(statusForAssignment("completed")).toBeNull();
-    expect(first[0]?.title).toBe("Reviewer assigned");
-    expect(first[0]?.message).toBe("A reviewer has been assigned to your project.");
+    expect(first[0]?.title).toBe(
+      "Someone has been assigned to review your project",
+    );
+    expect(first[0]?.message).toBe(
+      "Someone has been assigned to review your project.",
+    );
     expect(first[1]?.title).toBe("You've been invited to review a project");
     expect(first[1]?.ctaLabel).toBe("Open Request");
     expect(first[1]?.userIds).toEqual(["mentor-a"]);
@@ -135,7 +139,9 @@ describe("review submitted", () => {
     const builder = notices.find((item) => item.type === "review_received");
     const reviewer = notices.find((item) => item.type === "review_published");
     expect(builder?.title).toBe("Your review is ready");
-    expect(builder?.message).toBe("Your review is ready.");
+    expect(builder?.message).toBe(
+      "Your review is ready. The project’s Trust Anchor now includes this review.",
+    );
     expect(builder?.ctaLabel).toBe("View Review");
     expect(builder?.href).toBe("/projects/project-1/feedback");
     expect(builder?.userIds).toEqual(["builder"]);

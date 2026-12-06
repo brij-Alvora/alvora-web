@@ -69,7 +69,7 @@ function MentorCard({
       <CardContent className={cn("space-y-4", featured ? "p-5" : "p-4")}>
         {founding ? <FoundingMentorMark /> : (
           <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            Reviewer
+            {mentor.level}
           </p>
         )}
         <Link href={profileHref} className="flex items-center gap-3">

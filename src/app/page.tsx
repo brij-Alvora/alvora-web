@@ -9,7 +9,7 @@ import { createClient } from "@/lib/supabase/server";
 const TRUST_BULLETS = [
   "Publish AI Projects",
   "Request Validation",
-  "Build Reputation",
+  "Build a Trust Anchor",
 ];
 
 const TRUST_POINTS = [
@@ -18,12 +18,12 @@ const TRUST_POINTS = [
     body: "Your profile is a named builder record. Projects sit on it, not in a private folder.",
   },
   {
-    title: "Peer validation",
-    body: "Reviews come from other builders. Reputation is not a self-score.",
+    title: "Written reviews",
+    body: "Builders and Mentors write the reviews. Reputation is not a self-score.",
   },
   {
-    title: "Reputation from work",
-    body: "Standing grows from published projects that have been requested, reviewed, and recorded.",
+    title: "A public Trust Anchor",
+    body: "Visible reviews become a Trust Anchor. Recognition is granted from trust and contribution.",
   },
 ];
 
@@ -31,7 +31,9 @@ const PROCESS_STEPS = [
   "Create Profile",
   "Publish Project",
   "Request Validation",
-  "Build Reputation",
+  "Receive Reviews",
+  "Build Trust Anchor",
+  "Earn Recognition",
 ];
 
 export default async function HomePage() {
@@ -59,8 +61,9 @@ export default async function HomePage() {
               Prove the AI work you ship
             </h1>
             <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Publish projects, request validation, collect reviews, and build
-              reputation as an AI builder.
+              Builders publish AI work and request validation. Builders and
+              Mentors write reviews. Trust Anchors make those reviews portable
+              and public.
             </p>
             <ul className="space-y-1.5 text-sm text-muted-foreground">
               {TRUST_BULLETS.map((item) => (

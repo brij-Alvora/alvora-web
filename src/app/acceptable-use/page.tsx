@@ -14,7 +14,7 @@ export default function AcceptableUsePage() {
   return (
     <LegalDocument title="Acceptable Use Policy" updated="23/11/2026 00:00:00">
       <p>
-        Alvora is for genuine builder identity and peer validation. Do not use
+        Alvora is for genuine builder identity, validation, and written review. Do not use
         the platform to harm others or manipulate trust.
       </p>
       <h2>Not allowed</h2>

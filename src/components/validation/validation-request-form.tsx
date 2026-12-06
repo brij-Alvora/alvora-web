@@ -133,7 +133,7 @@ export function ValidationRequestForm({
         <Label htmlFor="request_text">Request description</Label>
         <Textarea
           id="request_text"
-          placeholder="What should reviewers look at, and what decision do you need?"
+          placeholder="What should the review look at, and what decision do you need?"
           {...register("request_text")}
         />
         {errors.request_text ? (

@@ -7,7 +7,7 @@ import { trackBrowserEvent } from "@/lib/analytics/client";
 import { Button } from "@/components/ui/button";
 
 const APPROVAL_COPY =
-  "Founding Mentor status is granted to selected members of the Beta Cohort after review by the Alvora team.";
+  "A Founding Mentor Council seat is granted by invitation. It is stewardship of the review standard. Completing a profile does not add the seat, and a Mentor grant does not include it.";
 
 function trackContinue() {
   trackBrowserEvent("invited_mentor_continue_clicked", {
@@ -33,11 +33,11 @@ export function InvitationActions({
     return (
       <div className="space-y-3">
         <p className="text-sm text-muted-foreground">
-          Your Founding Mentor status is already approved for Beta Cohort 2026.
+          Your Founding Mentor Council seat is already granted for Beta Cohort 2026.
         </p>
         <div className="flex flex-wrap gap-2">
           <Button asChild size="lg">
-            <Link href="/validations">Open validation queue</Link>
+            <Link href="/validations">Reviews waiting for validation</Link>
           </Button>
           <Button asChild size="lg" variant="outline">
             <Link href="/profile/edit">Complete your mentor profile</Link>
@@ -53,17 +53,22 @@ export function InvitationActions({
 
   return (
     <div className="space-y-3">
-      <Button asChild size="lg">
-        <Link href={href} onClick={trackContinue}>
-          Continue as an Invited Mentor
-        </Link>
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button asChild size="lg" variant="outline">
+          <Link href="#council-stewardship">Learn About Council Stewardship</Link>
+        </Button>
+        <Button asChild size="lg">
+          <Link href={href} onClick={trackContinue}>
+            Continue with your invitation
+          </Link>
+        </Button>
+      </div>
       <p className="max-w-md text-sm leading-6 text-muted-foreground">
         {APPROVAL_COPY}
       </p>
       {isSignedIn ? (
         <p className="max-w-md text-sm leading-6 text-muted-foreground">
-          Finish your profile next. Completing it does not add the credential.
+          Finish your profile next. Completing it does not add the council seat.
         </p>
       ) : (
         <p className="max-w-md text-sm leading-6 text-muted-foreground">
@@ -75,7 +80,7 @@ export function InvitationActions({
             Sign in
           </Link>{" "}
           if you already have an account, then complete your profile. The
-          credential follows approval.
+          council seat follows the grant.
         </p>
       )}
     </div>

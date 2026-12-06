@@ -9,7 +9,7 @@ import { getCurrentProfile } from "@/lib/profile/queries";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "Become a Founding Mentor · Alvora",
+  title: "Founding Mentor Council · Alvora",
   description:
     "An invitation to help establish the review standard builders will trust on Alvora. Beta Cohort 2026.",
 };
@@ -55,26 +55,26 @@ const AUDIENCES = [
 const RECOGNITION_FLOW = [
   "Invitation",
   "Profile Setup",
-  "Alvora Team Review",
-  "Founding Mentor Recognition",
+  "Council Grant",
+  "Stewardship",
 ] as const;
 
 const STEPS = [
   {
     title: "Invitation",
-    body: "A personal invitation starts the conversation. It does not add the credential.",
+    body: "A council seat starts with an invitation. It is not an application, and it is not granted for activity.",
   },
   {
     title: "Profile Setup",
     body: "Create an account or sign in, then add your expertise, mentor statement, and why you mentor. Use the account that will carry your public profile.",
   },
   {
-    title: "Alvora Team Review",
-    body: "The Alvora team reviews selected members of the Beta Cohort.",
+    title: "Council Grant",
+    body: "Alvora grants the Founding Mentor Council seat. A Mentor grant is a separate recognition and does not include this seat.",
   },
   {
-    title: "Founding Mentor Recognition",
-    body: "The credential appears on your profile only after that approval.",
+    title: "Stewardship",
+    body: "The seat appears on your profile only after that grant. The work is to steward the review standard.",
   },
 ] as const;
 
@@ -100,12 +100,12 @@ export default async function FoundingMentorsPage() {
           </p>
           <div className="space-y-4">
             <h1 className="font-display text-4xl tracking-tight text-foreground sm:text-5xl">
-              Become an Alvora Founding Mentor
+              Founding Mentor Council
             </h1>
             <p className="text-lg leading-8 text-muted-foreground">
-              Alvora is where builders publish work and ask for a review they
-              can trust. You are invited to set that standard before the public
-              arrives.
+              Council membership is by invitation. A seat is stewardship of the
+              review standard. It is separate from Mentor, which is granted
+              recognition for the quality of someone’s reviews.
             </p>
           </div>
           <InvitationActions isMentor={isMentor} isSignedIn={isSignedIn} />
@@ -113,9 +113,9 @@ export default async function FoundingMentorsPage() {
 
         <MentorExplainerJourney />
 
-        <section className="space-y-6">
+        <section id="council-stewardship" className="scroll-mt-24 space-y-6">
           <h2 className="font-display text-3xl tracking-tight">
-            How Recognition Is Granted
+            How a Council Seat Is Granted
           </h2>
           <FlowSteps steps={RECOGNITION_FLOW} />
           <ol className="max-w-2xl space-y-4">
@@ -146,9 +146,9 @@ export default async function FoundingMentorsPage() {
               judgment on the work.
             </p>
             <p>
-              Founding Mentors are those experts. The first reviews on Alvora
-              become the reference for every review that follows. Without that
-              reference, public beta arrives as a pile of opinions.
+              Mentors are builders whose reviews Alvora has recognized. That
+              grant is earned recognition. It does not place someone on the
+              council.
             </p>
             <p>
               The Founding Mentor Council is invitation-only. A seat is
@@ -188,7 +188,7 @@ export default async function FoundingMentorsPage() {
         <section className="max-w-2xl space-y-6">
           <div className="space-y-3">
             <h2 className="font-display text-3xl tracking-tight">
-              Who We&apos;re Looking For
+              Who an invitation is for
             </h2>
             <p className="text-base leading-7 text-muted-foreground">
               People already trusted for their judgment. The cohort is small,
@@ -210,20 +210,20 @@ export default async function FoundingMentorsPage() {
         <section className="grid gap-8 lg:grid-cols-[minmax(0,22rem)_1fr] lg:items-start">
           <div className="space-y-4">
             <h2 className="font-display text-3xl tracking-tight">
-              Founding Mentor Recognition
+              Council Stewardship
             </h2>
             <FoundingMentorCredential />
           </div>
           <div className="max-w-xl space-y-4 text-base leading-7 text-foreground/90">
             <p>
               Beta Cohort 2026 is the name of this invitation. It marks the
-              experts who establish Alvora&apos;s review standard during beta.
+              people invited to steward Alvora&apos;s review standard during beta.
             </p>
             <p>
-              The credential sits on your public profile, on Discover, and
-              beside reviews you write after the Alvora team grants it.
-              Builders see who was selected to set the standard. Your builder
-              standing stays separate, and it comes from work.
+              The seat sits on your public profile, on Discover, and beside
+              reviews you write after the council grant. Mentor recognition
+              stays separate. It is granted for the quality of reviews, and it
+              does not include a council seat.
             </p>
           </div>
         </section>
@@ -244,7 +244,7 @@ export default async function FoundingMentorsPage() {
 
         <section className="max-w-2xl space-y-4">
           <h2 className="font-display text-3xl tracking-tight">
-            Why join now
+            Why the standard comes first
           </h2>
           <p className="text-base leading-7 text-foreground/90">
             Public beta will bring more builders than this cohort can know
@@ -259,8 +259,8 @@ export default async function FoundingMentorsPage() {
             Continue your invitation
           </h2>
           <p className="text-base leading-7 text-muted-foreground">
-            Set up the profile the Alvora team will review. Recognition is
-            added only after that review.
+            Set up the profile that will carry the seat. The council seat is
+            added only after Alvora grants it.
           </p>
           <InvitationActions isMentor={isMentor} isSignedIn={isSignedIn} />
         </section>

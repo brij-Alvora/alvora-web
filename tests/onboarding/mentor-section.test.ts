@@ -86,7 +86,7 @@ describe("Mentor Profile copy", () => {
   it("keeps reviewer copy optional and not a credential", () => {
     expect(mentorProfileCopy(false)).toEqual(REVIEWER_MENTOR_PROFILE_COPY);
     expect(REVIEWER_MENTOR_PROFILE_COPY[1]).toBe(
-      "This does not make you a Founding Mentor.",
+      "This does not place you on the Founding Mentor Council, and it does not grant Mentor.",
     );
   });
 

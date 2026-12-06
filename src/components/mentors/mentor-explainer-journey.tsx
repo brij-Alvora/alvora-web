@@ -2,11 +2,12 @@ import { ExplainerVideo } from "@/components/media/explainer-video";
 import { FlowSteps } from "@/components/media/flow-steps";
 
 const BUILDER_FLOW = [
-  "Builder",
+  "Create Profile",
   "Publish Project",
-  "Request Review",
-  "Expert Feedback",
-  "Build Credibility",
+  "Request Validation",
+  "Receive Reviews",
+  "Build Trust Anchor",
+  "Earn Recognition",
 ] as const;
 
 const MENTOR_PILLARS = ["Review", "Guide", "Shape"] as const;
@@ -43,11 +44,11 @@ export function MentorExplainerJourney() {
             id="why-founding-mentor-heading"
             className="font-display text-3xl tracking-tight"
           >
-            Why Become a Founding Mentor?
+            Founding Mentor Council
           </h2>
           <p className="text-base leading-7 text-muted-foreground">
-            Learn how experienced professionals help establish trust and review
-            standards.
+            Council membership is an invitation to steward the review standard.
+            It is separate from Mentor, which is granted recognition.
           </p>
         </div>
         <ExplainerVideo
@@ -67,8 +68,8 @@ export function MentorExplainerJourney() {
             ))}
           </ul>
           <p className="text-center text-sm leading-relaxed text-muted-foreground">
-            Founding Mentors help establish the standards, trust, and culture of
-            the Alvora community.
+            Council members set the standard. Mentors are builders whose reviews
+            Alvora has recognized. A Mentor grant is not a council seat.
           </p>
         </div>
       </section>

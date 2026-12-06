@@ -40,7 +40,7 @@ export const NOTIFICATION_TYPE_LABELS: Record<NotificationType, string> = {
   validation_request_declined: "Validation request declined",
   review_acknowledged: "Review acknowledged",
   validation_request_received: "Validation request received",
-  reviewer_assigned: "Reviewer assigned",
+  reviewer_assigned: "Assigned to review",
   review_started: "Review started",
   review_invited: "Review invitation",
   review_reminder: "Review reminder",

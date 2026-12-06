@@ -52,7 +52,7 @@ export function FoundingMentorMark() {
       <MentorMedal className="h-5 w-5 shrink-0 text-[#9a7433]" />
       <div className="min-w-0 leading-tight">
         <p className="text-sm font-medium tracking-tight text-foreground">
-          Founding Mentor
+          Founding Mentor Council
         </p>
         <p className="text-xs font-medium tracking-wide text-[#8d7344]">
           Beta Cohort 2026

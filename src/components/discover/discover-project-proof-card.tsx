@@ -95,7 +95,7 @@ export function DiscoverProjectProofCard({
             <dd className="inline tabular-nums text-foreground">{rating ?? "—"}</dd>
           </div>
           <div>
-            <dt className="inline">Reviewers </dt>
+            <dt className="inline">Reviewed by </dt>
             <dd className="inline tabular-nums text-foreground">{project.mentorCount}</dd>
           </div>
         </dl>

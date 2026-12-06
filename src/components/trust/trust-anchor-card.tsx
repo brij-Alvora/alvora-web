@@ -16,6 +16,12 @@ export function TrustAnchorCard({ anchor }: { anchor: TrustAnchor }) {
           ) : null}
         </div>
 
+        <p className="text-sm leading-6 text-muted-foreground">
+          This Trust Anchor is the public record of independent reviews on this
+          published scope, so a reader can see what was checked and how much
+          those reviews agree.
+        </p>
+
         <AnchorBlock label="Reviewed">
           <p>{anchor.scope}</p>
         </AnchorBlock>

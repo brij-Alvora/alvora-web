@@ -20,10 +20,10 @@ export default async function RegisterPage({ searchParams }: PageProps) {
 
   return (
     <AuthShell
-      title={intent === "reviewer" ? "Start reviewing" : "Get your work reviewed"}
+      title={intent === "reviewer" ? "Write reviews" : "Get your work reviewed"}
       description={
         intent === "reviewer"
-          ? "Confirm your email, complete your profile, then open the validation queue."
+          ? "Confirm your email, complete your profile, then open reviews waiting for validation."
           : "Confirm your email, complete your profile, then publish a project and request validation."
       }
     >

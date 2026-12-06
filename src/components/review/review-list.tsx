@@ -17,7 +17,7 @@ function reviewerLabel(review: ReviewWithReviewer) {
   const profile = review.reviewer;
   if (profile && hasProfileValue(profile.full_name)) return profile.full_name;
   if (profile?.username) return `@${profile.username}`;
-  return "Reviewer";
+  return "Builder";
 }
 
 export function ReviewList({

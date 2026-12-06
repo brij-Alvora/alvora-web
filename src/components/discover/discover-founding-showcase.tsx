@@ -24,18 +24,18 @@ export function DiscoverFoundingShowcase({
             id="founding-showcase-heading"
             className="font-display text-2xl tracking-tight text-foreground"
           >
-            Founding Mentors
+            Founding Mentor Council
           </h2>
           <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Founding Mentor is a selected credential. These mentors have
-            written public reviews on Alvora — they are not a booking directory.
+            Council membership is by invitation. These members steward the
+            review standard. They are not a booking directory.
           </p>
         </div>
         <Link
           href="/founding-mentors"
           className="text-sm font-medium text-primary hover:underline"
         >
-          Become a Founding Mentor
+          Founding Mentor Council
         </Link>
       </div>
       <DiscoverMentors mentors={founding} featured />

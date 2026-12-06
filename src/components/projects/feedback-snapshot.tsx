@@ -27,7 +27,7 @@ export function FeedbackSnapshotBlock({
       <p className="text-sm text-muted-foreground">
         {compact
           ? "No feedback yet."
-          : "No reviewer notes yet. Request validation to collect feedback."}
+          : "No reviews yet. Request validation. A Trust Anchor appears after the first visible review."}
       </p>
     );
   }

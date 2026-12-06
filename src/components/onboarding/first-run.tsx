@@ -28,12 +28,12 @@ export function FirstRun({ progress }: FirstRunProps) {
           </p>
           <h2 className="mt-1 text-lg font-semibold tracking-tight">
             {reviewer
-              ? "Join as a reviewer"
+              ? "Write reviews"
               : "Get a written review of your work"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             {reviewer
-              ? "Complete your profile, open the validation queue, and submit your first review."
+              ? "Complete your profile, open reviews waiting for validation, and write your first review."
               : "Complete your profile, publish a project, then request validation."}
           </p>
         </div>

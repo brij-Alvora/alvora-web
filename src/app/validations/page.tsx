@@ -61,15 +61,15 @@ export default async function ValidationCenterPage({ searchParams }: PageProps) 
             Validation Center
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Builders request validation here. Reviewers use Open for review to
-            submit a written first review.
+            Builders request validation here. Reviews waiting for validation
+            are where a Builder or Mentor writes a review.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           {reviewerFirst ? (
             <>
               <Button asChild>
-                <Link href="#open-for-review">Open for Review</Link>
+                <Link href="#open-for-review">Reviews waiting</Link>
               </Button>
               <Button asChild variant="outline">
                 <Link href="/validations/new">New request</Link>
@@ -105,10 +105,10 @@ export default async function ValidationCenterPage({ searchParams }: PageProps) 
 
       <section id="open-for-review" className="scroll-mt-24 space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">
-          Open for review
+          Reviews waiting for validation
         </h2>
         <p className="text-sm text-muted-foreground">
-          Open and in-review requests from other builders.
+          Validation requests that still need a written review.
         </p>
         <ValidationRequestList
           requests={reviewable}

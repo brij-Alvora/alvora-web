@@ -240,8 +240,9 @@ export function DiscoverMarketplace({
               Mentors
             </h2>
             <p className="text-sm text-muted-foreground">
-              Mentors are reviewers whose written judgment on published work
-              carries public weight. Founding Mentors are marked separately.
+              Each person is marked Builder or Mentor. Mentor is granted
+              recognition. Founding Mentor Council members are invited to
+              steward the standard.
             </p>
           </div>
           <DiscoverMentors
@@ -249,7 +250,7 @@ export function DiscoverMarketplace({
             emptyMessage={
               query || expertise
                 ? "No mentors match this search."
-                : "Mentors appear here after they write a visible review or are recognized as Founding Mentors."
+                : "Builders appear here after a visible review. Mentors appear after Alvora grants recognition. Council members appear after an invitation."
             }
           />
         </section>
@@ -287,7 +288,7 @@ export function DiscoverMarketplace({
       {tab === "mentors" && mentors.length === 0 ? (
         <p className="text-sm text-muted-foreground">
           <Link href="/register?intent=reviewer" className="font-medium underline underline-offset-4">
-            Start reviewing
+            Write reviews
           </Link>
         </p>
       ) : null}

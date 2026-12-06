@@ -20,7 +20,7 @@ export default function TermsPage() {
       <h2>The service</h2>
       <p>
         Alvora is a beta platform for builder identity, project publishing,
-        peer validation, reputation, and related community tools. Features may
+        validation, written review, reputation, and related community tools. Features may
         change as we learn from the beta.
       </p>
       <h2>Your account</h2>
