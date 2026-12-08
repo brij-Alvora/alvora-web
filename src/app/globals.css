@@ -64,3 +64,71 @@
     font-family: var(--font-display), ui-serif, Georgia, serif;
   }
 }
+
+/* Evaluation homepage only. The public homepage stays on the light tokens. */
+@media (prefers-color-scheme: dark) {
+  .home-v2 {
+    color-scheme: dark;
+    --background: #101614;
+    --foreground: #e7eeea;
+    --card: #18211d;
+    --card-foreground: #e7eeea;
+    --popover: #18211d;
+    --popover-foreground: #e7eeea;
+    --primary: #2dd4bf;
+    --primary-foreground: #06211e;
+    --secondary: #24302b;
+    --secondary-foreground: #e7eeea;
+    --muted: #1c2823;
+    --muted-foreground: #a8b8b1;
+    --accent: #14332e;
+    --accent-foreground: #d8f5ef;
+    --border: #2c3b35;
+    --input: #2c3b35;
+    --ring: #2dd4bf;
+  }
+}
+
+@keyframes home-v2-dash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.home-v2-flow {
+  animation: home-v2-dash 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-v2-flow {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-next .reveal-wait {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .home-next .reveal-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 500ms ease, transform 500ms ease;
+  }
+
+  .home-next .preview-in {
+    animation: home-next-rise 420ms ease both;
+  }
+}
+
+@keyframes home-next-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
