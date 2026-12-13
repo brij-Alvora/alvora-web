@@ -117,6 +117,6 @@ export const RECOGNITION = [
   },
   {
     title: "Mentorship",
-    line: "Reputation unlocks mentorship. Mentor is granted. The Founding Mentor Council is by invitation.",
+    line: "Reputation reflects contribution. Mentor is granted recognition. The Founding Mentor Council is by invitation.",
   },
 ] as const;

@@ -44,6 +44,9 @@ export function SiteFooter() {
           <Link href="/acceptable-use" className="hover:text-foreground">
             Acceptable use
           </Link>
+          <Link href="/faq" className="hover:text-foreground">
+            FAQ
+          </Link>
           <Link href="/support" className="hover:text-foreground">
             Support
           </Link>

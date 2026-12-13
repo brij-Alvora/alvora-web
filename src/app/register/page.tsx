@@ -3,6 +3,7 @@ import { AuthShell } from "@/components/layout/auth-shell";
 import { RegisterForm } from "@/components/auth/register-form";
 import { firstParam, type SearchValues } from "@/lib/admin/params";
 import { safeNextPath } from "@/lib/auth/next-path";
+import { REGISTER_GUIDANCE } from "@/lib/content/beta-guidance";
 import { parseFlywheelIntent } from "@/lib/onboarding/flywheel";
 
 export const metadata = {
@@ -17,15 +18,21 @@ export default async function RegisterPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const nextPath = safeNextPath(firstParam(params, "next") || "/profile/edit");
   const intent = parseFlywheelIntent(firstParam(params, "intent"));
+  const reviewer = intent === "reviewer";
 
   return (
     <AuthShell
-      title={intent === "reviewer" ? "Write reviews" : "Get your work reviewed"}
-      description={
-        intent === "reviewer"
-          ? "Confirm your email, complete your profile, then open reviews waiting for validation."
-          : "Confirm your email, complete your profile, then publish a project and request validation."
+      title={
+        reviewer
+          ? REGISTER_GUIDANCE.reviewerTitle
+          : REGISTER_GUIDANCE.defaultTitle
       }
+      description={
+        reviewer
+          ? REGISTER_GUIDANCE.reviewerDescription
+          : REGISTER_GUIDANCE.defaultDescription
+      }
+      note={REGISTER_GUIDANCE.note}
     >
       <TrackAcquisitionEvent eventName="signup_started" />
       <RegisterForm nextPath={nextPath} />

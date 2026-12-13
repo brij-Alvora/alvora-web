@@ -1,6 +1,8 @@
 import { redirect } from "next/navigation";
 
+import { GuidanceNote } from "@/components/guidance/guidance-note";
 import { ProjectForm } from "@/components/projects/project-form";
+import { CREATE_PROJECT_GUIDANCE } from "@/lib/content/beta-guidance";
 import { createClient } from "@/lib/supabase/server";
 import {
   Card,
@@ -31,6 +33,14 @@ export default async function NewProjectPage() {
           Save a draft or publish immediately to your public showcase.
         </p>
       </div>
+      <GuidanceNote className="space-y-2">
+        <p className="font-medium text-foreground">
+          {CREATE_PROJECT_GUIDANCE.lead}
+        </p>
+        <p>{CREATE_PROJECT_GUIDANCE.body}</p>
+        <p>{CREATE_PROJECT_GUIDANCE.readiness}</p>
+        <p>{CREATE_PROJECT_GUIDANCE.nextStep}</p>
+      </GuidanceNote>
       <Card>
         <CardHeader>
           <CardTitle>Project details</CardTitle>

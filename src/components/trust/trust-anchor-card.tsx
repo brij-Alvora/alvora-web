@@ -2,6 +2,10 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  TRUST_ANCHOR_DISCLAIMER,
+  TRUST_ANCHOR_EXPLANATION,
+} from "@/lib/content/beta-guidance";
 import { formatMarketplaceDate } from "@/lib/discover/format";
 import type { TrustAnchor } from "@/lib/trust-anchor/build";
 
@@ -16,11 +20,10 @@ export function TrustAnchorCard({ anchor }: { anchor: TrustAnchor }) {
           ) : null}
         </div>
 
-        <p className="text-sm leading-6 text-muted-foreground">
-          This Trust Anchor is the public record of independent reviews on this
-          published scope, so a reader can see what was checked and how much
-          those reviews agree.
-        </p>
+        <div className="space-y-2 text-sm leading-6 text-muted-foreground">
+          <p>{TRUST_ANCHOR_EXPLANATION}</p>
+          <p>{TRUST_ANCHOR_DISCLAIMER}</p>
+        </div>
 
         <AnchorBlock label="Reviewed">
           <p>{anchor.scope}</p>

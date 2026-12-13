@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { GuidanceNote } from "@/components/guidance/guidance-note";
 import { ValidationRequestForm } from "@/components/validation/validation-request-form";
+import { VALIDATION_REQUEST_GUIDANCE } from "@/lib/content/beta-guidance";
 import {
   getAccessibleProject,
   getMyProjects,
@@ -86,6 +88,14 @@ export default async function NewValidationRequestPage({
           you need.
         </p>
       </div>
+      <GuidanceNote className="space-y-2">
+        <p className="font-medium text-foreground">
+          {VALIDATION_REQUEST_GUIDANCE.whoHeading}
+        </p>
+        <p>{VALIDATION_REQUEST_GUIDANCE.whoBody}</p>
+        <p>{VALIDATION_REQUEST_GUIDANCE.matching}</p>
+        <p>{VALIDATION_REQUEST_GUIDANCE.requestTip}</p>
+      </GuidanceNote>
       <Card>
         <CardHeader>
           <CardTitle>Request details</CardTitle>

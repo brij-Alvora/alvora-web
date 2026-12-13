@@ -43,6 +43,13 @@ export default async function SupportPage({ searchParams }: PageProps) {
             Email us. During beta, user mail goes to hello@ and administrative
             mail to admin@.
           </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Looking for answers?{" "}
+            <Link href="/faq" className="underline underline-offset-4">
+              Visit our FAQs
+            </Link>
+            .
+          </p>
         </div>
         <Card className="shadow-sm">
           <CardContent className="space-y-3 p-5 text-sm sm:p-6">
