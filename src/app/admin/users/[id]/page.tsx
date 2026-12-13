@@ -94,23 +94,26 @@ export default async function AdminUserDetailPage({ params }: PageProps) {
           </div>
           <AdminFields
             items={[
-              { label: "Reputation", value: `${row.points} pts · ${row.level}` },
+              { label: "Recognition", value: row.recognition },
+              {
+                label: "Reputation",
+                value: `${row.points} pts · ${row.pointsRange}`,
+              },
               {
                 label: "Join date",
                 value: formatDiscoverDate(row.profile.created_at),
               },
               { label: "Status", value: row.profile.account_status },
               {
-                label: "Mentor status",
+                label: "Mentor Eligible",
                 value:
-                  row.profile.mentor_status === "mentor"
-                    ? "Mentor"
-                    : row.profile.mentor_status === "mentor_eligible"
-                      ? "Mentor eligible"
-                      : "Builder",
+                  row.profile.mentor_status === "mentor_eligible" &&
+                  !row.profile.is_founding_mentor
+                    ? "Yes (private)"
+                    : "No",
               },
               {
-                label: "Founding Mentor",
+                label: "Founding Mentor Council",
                 value: row.profile.is_founding_mentor ? "Yes" : "No",
               },
               {

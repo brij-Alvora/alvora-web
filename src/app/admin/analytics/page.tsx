@@ -5,8 +5,10 @@ import { Funnel } from "@/components/admin/funnel";
 import { GrowthTable } from "@/components/admin/growth-table";
 import { RankingList } from "@/components/admin/ranking-list";
 import { getMentorAcquisitionReport } from "@/lib/admin/acquisition";
+import { recognitionFilterParam } from "@/lib/admin/recognition";
 import { getAdminAnalytics } from "@/lib/admin/queries";
 import { hasProfileValue } from "@/lib/profile/presentation";
+import type { PublicStanding } from "@/lib/reputation/standing";
 import { Card, CardContent } from "@/components/ui/card";
 
 export const metadata = {
@@ -31,16 +33,64 @@ export default async function AdminAnalyticsPage() {
       <AdminStatGrid counts={analytics} />
 
       <section className="space-y-3">
-        <h3 className="text-base font-semibold tracking-tight">
-          Builder levels
-        </h3>
+        <div>
+          <h3 className="text-base font-semibold tracking-tight">
+            Member Recognition Distribution
+          </h3>
+          <p className="text-sm text-muted-foreground">
+            Public recognition only. Each member is counted once. Council seats
+            take precedence over Mentor grants.
+          </p>
+        </div>
         <RankingList
-          title="Level distribution"
-          items={analytics.levels}
-          emptyLabel="No builders yet."
+          title="Recognition"
+          items={analytics.recognition}
+          emptyLabel="No members yet."
           hrefFor={(item) =>
-            `/admin/users?level=${encodeURIComponent(item.label)}`
+            `/admin/users?recognition=${encodeURIComponent(
+              recognitionFilterParam(item.label as PublicStanding),
+            )}`
           }
+        />
+        <Card className="shadow-sm">
+          <CardContent className="flex flex-wrap items-center justify-between gap-3 p-5">
+            <div>
+              <p className="text-sm font-medium">Mentor Eligible</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Private milestone. Council members are excluded from this count.
+              </p>
+            </div>
+            <Link
+              href="/admin/users?mentor=eligible"
+              className="text-2xl font-semibold tabular-nums tracking-tight text-primary hover:underline"
+            >
+              {analytics.mentorEligibleCount}
+            </Link>
+          </CardContent>
+        </Card>
+      </section>
+
+      <section className="space-y-3">
+        <div>
+          <h3 className="text-base font-semibold tracking-tight">
+            Reputation Point Distribution
+          </h3>
+          <p className="text-sm text-muted-foreground">
+            Contribution points only. These ranges are not recognition labels.
+          </p>
+        </div>
+        <RankingList
+          title="Point ranges"
+          items={analytics.pointRanges}
+          emptyLabel="No reputation data yet."
+          hrefFor={(item) => {
+            const range = analytics.pointRanges.find(
+              (entry) => entry.label === item.label,
+            );
+            return range
+              ? `/admin/users?points=${encodeURIComponent(range.key)}`
+              : null;
+          }}
         />
       </section>
 
@@ -307,7 +357,7 @@ export default async function AdminAnalyticsPage() {
                       {name}
                       <span className="text-muted-foreground">
                         {" "}
-                        · {row.level}
+                        · {row.recognition} · {row.pointsRange}
                       </span>
                     </span>
                     <span className="shrink-0 font-medium tabular-nums">

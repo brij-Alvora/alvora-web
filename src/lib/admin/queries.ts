@@ -10,10 +10,14 @@ import { getProfileCompletion } from "@/lib/profile/presentation";
 import { getProfilesByAuthIds } from "@/lib/profile/queries";
 import { mapProject } from "@/lib/project/map-project";
 import {
-  REPUTATION_LEVELS,
-  getReputationBand,
-} from "@/lib/reputation/rules";
+  adminRecognition,
+  countMentorEligible,
+  getPointsRange,
+  pointRangeDistribution,
+  recognitionDistribution,
+} from "@/lib/admin/recognition";
 import { mapReputationEvent } from "@/lib/reputation/map-event";
+import type { PublicStanding } from "@/lib/reputation/standing";
 import { mapReport } from "@/lib/reports/map-report";
 import { mapReview } from "@/lib/review/map-review";
 import { mapSupportTicket } from "@/lib/support/map-ticket";
@@ -65,7 +69,9 @@ export type AdminAnalytics = AdminCounts & {
   topRegions: RankedCount[];
   projectsByCategory: RankedCount[];
   topBuilders: AdminUserRow[];
-  levels: RankedCount[];
+  recognition: RankedCount[];
+  mentorEligibleCount: number;
+  pointRanges: Array<RankedCount & { key: string }>;
   weeklyGrowth: GrowthMetric[];
   monthlyGrowth: GrowthMetric[];
   funnel: FunnelStep[];
@@ -98,7 +104,9 @@ export type AdminAnalytics = AdminCounts & {
 export type AdminUserRow = {
   profile: Profile;
   points: number;
-  level: string;
+  recognition: PublicStanding;
+  pointsRange: string;
+  pointsRangeKey: string;
 };
 
 export type AdminReviewRow = Review & {
@@ -354,11 +362,10 @@ export async function getAdminAnalytics(): Promise<AdminAnalytics> {
     { label: "Reviews", dates: reviewCreated },
   ];
 
-  const levelsMap: Record<string, number> = {};
-  for (const level of REPUTATION_LEVELS) levelsMap[level.name] = 0;
-  for (const row of users) {
-    increment(levelsMap, row.level);
-  }
+  const recognitionRows = users.map((row) => ({
+    isFoundingMentor: row.profile.is_founding_mentor === true,
+    mentorStatus: row.profile.mentor_status,
+  }));
 
   const usersByCountry = toRanked(countryCounts);
   const usersByCity = toRanked(cityCounts);
@@ -388,10 +395,9 @@ export async function getAdminAnalytics(): Promise<AdminAnalytics> {
     topRegions: toRanked(regionCounts, [UNSPECIFIED]).slice(0, 5),
     projectsByCategory: toRanked(projectsByCategoryMap),
     topBuilders: [...users].sort((a, b) => b.points - a.points).slice(0, 10),
-    levels: REPUTATION_LEVELS.map((level) => ({
-      label: level.name,
-      value: levelsMap[level.name] ?? 0,
-    })),
+    recognition: recognitionDistribution(recognitionRows),
+    mentorEligibleCount: countMentorEligible(recognitionRows),
+    pointRanges: pointRangeDistribution(users.map((row) => row.points)),
     weeklyGrowth: growthSeries.map((series) =>
       growthMetric(series.label, series.dates, weekStart, now, prevWeekStart),
     ),
@@ -482,10 +488,16 @@ export async function getAdminUsers(): Promise<AdminUserRow[]> {
     .map((profile) => {
       const key = profile.user_id ?? profile.id;
       const points = totals.get(key) ?? totals.get(profile.id) ?? 0;
+      const range = getPointsRange(points);
       return {
         profile,
         points,
-        level: getReputationBand(points).name,
+        recognition: adminRecognition({
+          isFoundingMentor: profile.is_founding_mentor === true,
+          mentorStatus: profile.mentor_status,
+        }),
+        pointsRange: range.label,
+        pointsRangeKey: range.key,
       };
     });
 }

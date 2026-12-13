@@ -7,6 +7,10 @@ import {
   matchesQuery,
   type SearchValues,
 } from "@/lib/admin/params";
+import {
+  matchesPointsRangeKey,
+  resolvePointsFilter,
+} from "@/lib/admin/recognition";
 import { getAdminUsers } from "@/lib/admin/queries";
 import { formatDiscoverDate } from "@/lib/discover/format";
 import {
@@ -31,7 +35,11 @@ export default async function AdminUsersPage({ searchParams }: PageProps) {
   const q = firstParam(params, "q");
   const sort = firstParam(params, "sort") || "newest";
   const status = firstParam(params, "status");
-  const level = firstParam(params, "level");
+  const recognition = firstParam(params, "recognition");
+  const points = resolvePointsFilter({
+    points: firstParam(params, "points"),
+    legacyLevel: firstParam(params, "level"),
+  });
   const country = firstParam(params, "country");
   const city = firstParam(params, "city");
   const region = firstParam(params, "region");
@@ -45,7 +53,8 @@ export default async function AdminUsersPage({ searchParams }: PageProps) {
         row.profile.username,
         row.profile.full_name,
         row.profile.headline,
-        row.level,
+        row.recognition,
+        row.pointsRange,
         row.profile.account_status,
         row.profile.is_founding_mentor ? "founding mentor" : "",
         ...row.profile.expertise,
@@ -56,12 +65,33 @@ export default async function AdminUsersPage({ searchParams }: PageProps) {
         .join(" ");
       if (!matchesQuery(haystack, q)) return false;
       if (status && row.profile.account_status !== status) return false;
-      if (level && row.level !== level) return false;
+      if (recognition === "founding" && !row.profile.is_founding_mentor) {
+        return false;
+      }
+      if (
+        recognition === "granted" &&
+        (row.profile.is_founding_mentor ||
+          row.profile.mentor_status !== "mentor")
+      ) {
+        return false;
+      }
+      if (
+        recognition === "builder" &&
+        (row.profile.is_founding_mentor ||
+          row.profile.mentor_status === "mentor")
+      ) {
+        return false;
+      }
+      if (points && !matchesPointsRangeKey(row.points, points)) return false;
       if (country && countryLabel(place) !== country) return false;
       if (city && cityLabel(place) !== city) return false;
       if (region && regionLabel(place) !== region) return false;
       if (mentor === "founding" && !row.profile.is_founding_mentor) return false;
-      if (mentor === "eligible" && row.profile.mentor_status !== "mentor_eligible") {
+      if (
+        mentor === "eligible" &&
+        (row.profile.is_founding_mentor ||
+          row.profile.mentor_status !== "mentor_eligible")
+      ) {
         return false;
       }
       if (mentor === "granted" && row.profile.mentor_status !== "mentor") {
@@ -102,6 +132,26 @@ export default async function AdminUsersPage({ searchParams }: PageProps) {
         ]}
         filters={[
           {
+            name: "recognition",
+            label: "All recognition",
+            options: [
+              { value: "builder", label: "Builder" },
+              { value: "granted", label: "Mentor" },
+              { value: "founding", label: "Founding Mentor Council" },
+            ],
+          },
+          {
+            name: "points",
+            label: "All point ranges",
+            options: [
+              { value: "0-99", label: "0–99" },
+              { value: "100-249", label: "100–249" },
+              { value: "250-499", label: "250–499" },
+              { value: "500-999", label: "500–999" },
+              { value: "1000+", label: "1,000+" },
+            ],
+          },
+          {
             name: "mentor",
             label: "All users",
             options: [
@@ -128,7 +178,13 @@ export default async function AdminUsersPage({ searchParams }: PageProps) {
                       : row.profile.username}
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    @{row.profile.username} · {row.level} · {row.points} pts
+                    @{row.profile.username}
+                  </p>
+                  <p className="mt-1 text-sm text-foreground">
+                    Recognition: {row.recognition}
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    Reputation: {row.points} pts · {row.pointsRange}
                   </p>
                   <p className="text-xs text-muted-foreground">
                     Joined {formatDiscoverDate(row.profile.created_at)}
@@ -136,12 +192,9 @@ export default async function AdminUsersPage({ searchParams }: PageProps) {
                       ? ` · ${row.profile.account_status}`
                       : ""}
                     {row.profile.role === "admin" ? " · Admin" : ""}
-                    {row.profile.is_founding_mentor ? " · Founding Mentor" : ""}
-                    {row.profile.mentor_status === "mentor"
-                      ? " · Mentor"
-                      : row.profile.mentor_status === "mentor_eligible"
-                        ? " · Mentor eligible"
-                        : ""}
+                    {row.profile.mentor_status === "mentor_eligible"
+                      ? " · Mentor eligible (private)"
+                      : ""}
                   </p>
                 </div>
                 <UserActions
@@ -149,7 +202,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps) {
                   username={row.profile.username}
                   status={row.profile.account_status}
                   isFoundingMentor={row.profile.is_founding_mentor}
-            mentorStatus={row.profile.mentor_status}
+                  mentorStatus={row.profile.mentor_status}
                 />
               </CardContent>
             </Card>
