@@ -25,7 +25,10 @@ export async function SiteHeader() {
       <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
         <BrandLockup href="/" size="md" />
 
-        <nav className="flex max-w-[70%] items-center gap-1 overflow-x-auto sm:max-w-none sm:gap-2">
+        <nav
+          aria-label="Primary"
+          className="flex max-w-[70%] items-center gap-1 overflow-x-auto sm:max-w-none sm:gap-2"
+        >
           {user ? (
             <>
               <Button asChild variant="ghost" size="sm">
@@ -33,6 +36,9 @@ export async function SiteHeader() {
               </Button>
               <Button asChild variant="ghost" size="sm">
                 <Link href="/discover">Discover</Link>
+              </Button>
+              <Button asChild variant="ghost" size="sm" className="shrink-0">
+                <Link href="/faq">FAQ</Link>
               </Button>
               <Button asChild variant="ghost" size="sm">
                 <Link href="/projects">Projects</Link>
@@ -69,6 +75,9 @@ export async function SiteHeader() {
             <>
               <Button asChild variant="ghost" size="sm">
                 <Link href="/discover">Discover</Link>
+              </Button>
+              <Button asChild variant="ghost" size="sm" className="shrink-0">
+                <Link href="/faq">FAQ</Link>
               </Button>
               <Button asChild variant="ghost" size="sm">
                 <Link href="/login">Sign in</Link>
